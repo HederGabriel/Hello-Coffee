@@ -85,3 +85,17 @@ coffeeSeal.addEventListener("click", () => {
   const paused = coffeeSeal.classList.toggle("is-paused");
   coffeeSeal.setAttribute("aria-pressed", String(paused));
 });
+
+const navToggle = document.querySelector(".navbar-toggler");
+const navIcon = navToggle.querySelector(".material-symbols-outlined");
+const mainNav = document.querySelector("#mainNav");
+
+mainNav.addEventListener("show.bs.collapse", () => {
+  navIcon.textContent = "close";
+  navToggle.setAttribute("aria-label", "Fechar menu");
+});
+
+mainNav.addEventListener("hide.bs.collapse", () => {
+  navIcon.textContent = "menu";
+  navToggle.setAttribute("aria-label", "Abrir menu");
+});
