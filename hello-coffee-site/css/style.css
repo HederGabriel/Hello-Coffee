@@ -654,6 +654,25 @@ a {
   z-index: 2;
 }
 
+.promo-images img,
+.combo-sticker {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.promo-images:hover .promo-img-back {
+  transform: translate(-10px, -4px) rotate(-2deg);
+  box-shadow: 0 16px 32px #1e100e66;
+}
+
+.promo-images:hover .promo-img-front {
+  transform: translate(8px, -8px) rotate(6deg);
+  box-shadow: 0 20px 36px #1e100e70;
+}
+
+.promo-images:hover .combo-sticker {
+  transform: translate(-4px, -6px) rotate(-6deg) scale(1.06);
+}
+
 .combo-sticker b {
   font: 600 16px var(--serif);
 }
