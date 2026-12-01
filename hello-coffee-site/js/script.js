@@ -115,6 +115,26 @@ if (navToggle && navIcon && mainNav) {
   });
 }
 
+document.addEventListener("DOMContentLoaded", () => {
+  const heartBtn = document.querySelector(".coffee-tag .tag-heart");
+  if (!heartBtn) return;
+
+  heartBtn.addEventListener("click", () => {
+    const isLiked = heartBtn.classList.toggle("is-liked");
+    heartBtn.setAttribute("aria-pressed", String(isLiked));
+
+    // Reinicia a animação de batida mesmo em cliques rápidos
+    heartBtn.classList.remove("is-beating");
+    void heartBtn.offsetWidth;
+    heartBtn.classList.add("is-beating");
+  });
+
+  heartBtn.addEventListener("animationend", () => {
+    heartBtn.classList.remove("is-beating");
+  });
+});
+
+/*==================SEARCH==================*/ 
 const menuItems = [
   {
     id: "cappuccino-cremoso",
