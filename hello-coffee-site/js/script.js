@@ -79,3 +79,9 @@ hero.indicators.forEach((indicator) => indicator.addEventListener("click", () =>
 
 renderSlide(0);
 restartAutoPlay();
+
+const coffeeSeal = document.querySelector(".coffee-seal");
+coffeeSeal.addEventListener("click", () => {
+  const paused = coffeeSeal.classList.toggle("is-paused");
+  coffeeSeal.setAttribute("aria-pressed", String(paused));
+});
