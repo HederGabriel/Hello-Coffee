@@ -47,6 +47,7 @@ let activeSlide = 0;
 let timer;
 
 function renderSlide(index) {
+  if (!hero.title) return;
   activeSlide = (index + slides.length) % slides.length;
   const slide = slides[activeSlide];
   hero.title.innerHTML = slide.title;
@@ -70,35 +71,49 @@ function restartAutoPlay() {
   timer = window.setInterval(() => renderSlide(activeSlide + 1), 6500);
 }
 
-hero.previous.addEventListener("click", () => { renderSlide(activeSlide - 1); restartAutoPlay(); });
-hero.next.addEventListener("click", () => { renderSlide(activeSlide + 1); restartAutoPlay(); });
-hero.indicators.forEach((indicator) => indicator.addEventListener("click", () => {
-  renderSlide(Number(indicator.dataset.slide));
-  restartAutoPlay();
-}));
+if (hero.previous && hero.next && hero.title) {
+  hero.previous.addEventListener("click", () => {
+    renderSlide(activeSlide - 1);
+    restartAutoPlay();
+  });
+  hero.next.addEventListener("click", () => {
+    renderSlide(activeSlide + 1);
+    restartAutoPlay();
+  });
+  hero.indicators.forEach((indicator) => {
+    indicator.addEventListener("click", () => {
+      renderSlide(Number(indicator.dataset.slide));
+      restartAutoPlay();
+    });
+  });
 
-renderSlide(0);
-restartAutoPlay();
+  renderSlide(0);
+  restartAutoPlay();
+}
 
 const coffeeSeal = document.querySelector(".coffee-seal");
-coffeeSeal.addEventListener("click", () => {
-  const paused = coffeeSeal.classList.toggle("is-paused");
-  coffeeSeal.setAttribute("aria-pressed", String(paused));
-});
+if (coffeeSeal) {
+  coffeeSeal.addEventListener("click", () => {
+    const paused = coffeeSeal.classList.toggle("is-paused");
+    coffeeSeal.setAttribute("aria-pressed", String(paused));
+  });
+}
 
 const navToggle = document.querySelector(".navbar-toggler");
-const navIcon = navToggle.querySelector(".material-symbols-outlined");
+const navIcon = navToggle?.querySelector(".material-symbols-outlined");
 const mainNav = document.querySelector("#mainNav");
 
-mainNav.addEventListener("show.bs.collapse", () => {
-  navIcon.textContent = "close";
-  navToggle.setAttribute("aria-label", "Fechar menu");
-});
+if (navToggle && navIcon && mainNav) {
+  mainNav.addEventListener("show.bs.collapse", () => {
+    navIcon.textContent = "close";
+    navToggle.setAttribute("aria-label", "Fechar menu");
+  });
 
-mainNav.addEventListener("hide.bs.collapse", () => {
-  navIcon.textContent = "menu";
-  navToggle.setAttribute("aria-label", "Abrir menu");
-});
+  mainNav.addEventListener("hide.bs.collapse", () => {
+    navIcon.textContent = "menu";
+    navToggle.setAttribute("aria-label", "Abrir menu");
+  });
+}
 
 const menuItems = [
   {
@@ -155,6 +170,7 @@ function normalizeText(text) {
 }
 
 function renderSearchResults(query = "") {
+  if (!searchResults || !searchInput) return;
   const cleaned = normalizeText(query.trim());
 
   if (!cleaned) {
@@ -207,7 +223,7 @@ function renderSearchResults(query = "") {
 }
 
 function openSearch() {
-  if (!searchModal) return;
+  if (!searchModal || !searchInput) return;
   searchModal.classList.add("is-open");
   searchModal.setAttribute("aria-hidden", "false");
   renderSearchResults(searchInput.value);
@@ -215,7 +231,7 @@ function openSearch() {
 }
 
 function closeSearch() {
-  if (!searchModal) return;
+  if (!searchModal || !searchInput) return;
   searchModal.classList.remove("is-open");
   searchModal.setAttribute("aria-hidden", "true");
   searchInput.value = "";
