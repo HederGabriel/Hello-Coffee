@@ -226,6 +226,7 @@ a {
 .see-all:hover {
   border-bottom-color: #8f6c5a;
 }
+
 .hero-controls {
   display: flex;
   align-items: center;
@@ -441,6 +442,12 @@ a {
   background: var(--sand);
   font-size: 21px;
   margin-bottom: 14px;
+  transition: transform .2s, background .2s;
+}
+
+.quick-icon:hover {
+  background-color: var(--mocha);
+  color: var(--sand);
 }
 
 .quick-icon.material-symbols-outlined {
