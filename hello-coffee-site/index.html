@@ -24,10 +24,18 @@
       <a class="navbar-brand" href="#inicio" aria-label="Hello Coffee, início">
         <img src="assets/Icone - Hello Coffee!.svg" alt="Hello Coffee!" class="brand-logo">
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-        aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menu">
-        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-      </button>
+
+      <!-- Mobile: Search fora à esquerda do botão Menu -->
+      <div class="d-flex d-lg-none align-items-center gap-2 ms-auto">
+        <button class="round-action" type="button" aria-label="Pesquisar">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menu">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2">
           <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
@@ -36,9 +44,19 @@
           <li class="nav-item"><a class="nav-link" href="promocoes.html">Promoções</a></li>
           <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
         </ul>
-        <div class="nav-actions d-flex gap-2">
-          <button class="round-action" aria-label="Pesquisar"><span class="material-symbols-outlined"
-              aria-hidden="true">search</span></button>
+
+        <!-- Mobile (dentro do menu aberto): apenas Localização -->
+        <div class="nav-actions d-flex d-lg-none">
+          <a class="round-action" href="localizacao.html" aria-label="Nossa localização">
+            <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+          </a>
+        </div>
+
+        <!-- Desktop: Search e Localização juntos na direita -->
+        <div class="nav-actions d-none d-lg-flex gap-2">
+          <button class="round-action" type="button" aria-label="Pesquisar">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
           <a class="round-action" href="localizacao.html" aria-label="Nossa localização">
             <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
           </a>
@@ -256,6 +274,23 @@
       <div><a href="#">Política de privacidade</a><a href="#">Termos de uso</a><a href="#">Cookies</a></div>
     </div>
   </footer>
+
+  <div class="search-modal" id="searchModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="searchModalTitle">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-panel">
+      <div class="search-header">
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+        <label id="searchModalTitle" class="visually-hidden" for="menuSearchInput">Buscar no cardápio</label>
+        <input type="search" id="menuSearchInput" placeholder="Buscar cafés, doces, salgados ou notas..."
+          autocomplete="off">
+        <button type="button" class="search-close" id="closeSearchBtn" aria-label="Fechar busca">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="search-body" id="searchResults"></div>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>

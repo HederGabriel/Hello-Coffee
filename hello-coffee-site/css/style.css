@@ -51,6 +51,7 @@ a {
 
 .navbar {
   min-height: 76px;
+  padding-inline: 16px;
 }
 
 .brand-logo {
@@ -73,7 +74,13 @@ a {
   color: var(--cream);
 }
 
+.nav-actions {
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
 .round-action {
+  flex-shrink: 0;
   width: 42px;
   height: 42px;
   border: 1px solid #DDCEC4;
@@ -119,6 +126,177 @@ a {
 .navbar-toggler .material-symbols-outlined {
   display: block;
   font-size: 25px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 72px 16px 24px;
+}
+
+.search-modal.is-open {
+  display: flex;
+}
+
+.search-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(64, 39, 34, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.search-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 620px;
+  background: var(--cream);
+  color: var(--espresso);
+  border: 1px solid #d7bca9;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(64, 39, 34, 0.25);
+  overflow: hidden;
+}
+
+.search-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #dfd2c9;
+  background: #ead7c8;
+}
+
+.search-header input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--espresso);
+  font-size: 14px;
+  outline: none;
+}
+
+.search-header input::placeholder {
+  color: #806D63;
+}
+
+.search-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #bca99c;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--espresso);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.search-body {
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 16px 18px 20px;
+}
+
+.search-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #82715f;
+  margin-bottom: 10px;
+}
+
+.search-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.search-chip {
+  border: 1px solid #d4b7a6;
+  background: #f8f2ed;
+  color: var(--espresso);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.search-chip:hover {
+  background: var(--espresso);
+  color: var(--cream);
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border-radius: 16px;
+  transition: background .2s;
+}
+
+.search-item:hover {
+  background: #e8d8cb;
+}
+
+.search-item img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.search-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-item-info strong {
+  display: block;
+  font: 500 16px/1.2 var(--serif);
+}
+
+.search-item-info span {
+  display: block;
+  font-size: 11px;
+  color: #7d685d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-item-price {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--espresso);
+  white-space: nowrap;
+}
+
+.search-empty {
+  text-align: center;
+  padding: 24px 12px;
+  color: #7d685d;
 }
 
 .hero {
@@ -302,7 +480,7 @@ a {
 
 .hero-photo-wrap {
   width: 100%;
-  aspect-ratio: 4 / 5; /* mantém proporção sem ficar estreito ou alto demais */
+  aspect-ratio: 4 / 5;
   height: auto;
   overflow: hidden;
   border-radius: 48% 48% 40px 40px;
@@ -784,12 +962,7 @@ a {
 .news-footer a {
   font-size: 10px;
   font-weight: 700;
-}
-
-.news-footer a {
-  font-size: 10px;
-  font-weight: 700;
-  color: #402722; /* tom café escuro da sua paleta */
+  color: #402722;
   text-decoration: none;
   transition: color 0.25s ease;
 }
@@ -801,7 +974,7 @@ a {
 }
 
 .news-footer a:hover {
-  color: #8C654F; /* tom quente de destaque */
+  color: #8C654F;
 }
 
 .news-footer a:hover .material-symbols-outlined {
@@ -902,9 +1075,31 @@ a {
   gap: 24px;
 }
 
+@media (max-width: 1199px) and (min-width: 992px) {
+  .navbar-nav .nav-link {
+    padding: 8px 11px !important;
+  }
+
+  .nav-actions {
+    margin-left: 12px;
+  }
+}
+
 @media (max-width: 991px) {
   .navbar {
     padding-inline: 20px;
+  }
+
+  .navbar .round-action {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .navbar-toggler {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
   }
 
   .navbar-collapse {
@@ -928,6 +1123,7 @@ a {
   }
 
   .nav-actions {
+    margin-left: 0;
     justify-content: flex-start;
     padding-top: 10px;
     margin-top: 10px;
