@@ -152,7 +152,7 @@
  .btn-coffee {
    display: inline-flex;
    align-items: center;
-   gap: 22px;
+   gap: 16px;
    padding: 14px 22px;
    background: var(--espresso);
    color: var(--cream);
@@ -164,7 +164,6 @@
  .btn-coffee:hover {
    color: white;
    background: #59372f;
-   transform: translateY(-2px);
  }
 
  .text-link,
@@ -500,15 +499,20 @@
  }
 
  .btn-light-coffee {
+   display: inline-flex;
+   align-items: center;
+   gap: 16px;
+   padding: 12px 20px;
    background: var(--cream);
    color: var(--espresso);
    border-radius: 30px;
-   padding: 13px 20px;
-   font-size: 11px;
+   font-size: 12px;
+   transition: transform .2s, background .2s;
  }
 
- .btn-light-coffee span {
-   margin-left: 15px;
+ .btn-light-coffee:hover {
+   background: #ffffff;
+   color: #331f1b;
  }
 
  .promo-bottom small {
