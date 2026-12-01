@@ -14,6 +14,20 @@
   box-sizing: border-box;
 }
 
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  -webkit-font-smoothing: antialiased;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -70,15 +84,17 @@ a {
   color: var(--espresso);
 }
 
-.round-action svg {
-  width: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
+.round-action .material-symbols-outlined {
+  font-size: 19px;
 }
 
 .navbar-toggler {
   border-color: #bca99c;
+}
+
+.navbar-toggler .material-symbols-outlined {
+  display: block;
+  font-size: 25px;
 }
 
 .hero {
@@ -167,6 +183,13 @@ a {
   background: #59372f;
 }
 
+.btn-coffee .material-symbols-outlined,
+.btn-light-coffee .material-symbols-outlined,
+.see-all .material-symbols-outlined,
+.news-footer a .material-symbols-outlined {
+  font-size: 16px;
+}
+
 .text-link,
 .see-all {
   font-size: 12px;
@@ -223,6 +246,11 @@ a {
   background: transparent;
   border-radius: 50%;
   color: var(--espresso);
+}
+
+.slider-arrow .material-symbols-outlined {
+  display: block;
+  font-size: 18px;
 }
 
 .hero-visual {
@@ -335,6 +363,10 @@ a {
   place-items: center;
 }
 
+.tag-heart.material-symbols-outlined {
+  font-size: 15px;
+}
+
 .hero-ornament {
   position: absolute;
   width: 320px;
@@ -373,6 +405,10 @@ a {
   background: var(--sand);
   font-size: 21px;
   margin-bottom: 14px;
+}
+
+.quick-icon.material-symbols-outlined {
+  font-size: 25px;
 }
 
 .quick-link b {
@@ -452,6 +488,11 @@ a {
   color: white;
   font-size: 10px;
   padding: 8px 14px;
+}
+
+.green-pill .material-symbols-outlined {
+  margin-right: 5px;
+  font-size: 13px;
 }
 
 .promo-copy h2 {
@@ -659,6 +700,12 @@ a {
   font-size: 10px;
 }
 
+.news-footer small .material-symbols-outlined,
+.contact-column .material-symbols-outlined {
+  vertical-align: -3px;
+  font-size: 15px;
+}
+
 .news-footer a {
   font-size: 10px;
   font-weight: 700;
@@ -706,6 +753,10 @@ a {
   font-size: 14px;
 }
 
+.social-links .material-symbols-outlined {
+  font-size: 16px;
+}
+
 .footer-column {
   display: flex;
   flex-direction: column;
@@ -732,6 +783,11 @@ a {
 
 .contact-column p {
   margin-bottom: 6px;
+}
+
+.contact-icon-spacer {
+  display: inline-block;
+  width: 15px;
 }
 
 .footer-bottom {
