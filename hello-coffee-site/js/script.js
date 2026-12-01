@@ -1,6 +1,6 @@
 const slides = [
   {
-    title: "O seu café especial começa aqui",
+    title: "O seu café <span>especial</span> começa aqui",
     description: "Grãos selecionados, extração precisa e momentos acolhedores para acompanhar o seu dia.",
     image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85",
     imageAlt: "Barista preparando café especial",
@@ -10,7 +10,7 @@ const slides = [
     secondaryHref: "#sobre"
   },
   {
-    title: "Torra fresca, toda semana",
+    title: "Torra fresca, <span>toda</span> semana",
     description: "Microlotes brasileiros torrados em pequenas levas para revelar notas de chocolate, frutas e caramelo.",
     image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=85",
     imageAlt: "Grãos de café torrados e utensílios de preparo",
@@ -20,7 +20,7 @@ const slides = [
     secondaryHref: "#sobre"
   },
   {
-    title: "Pausas que aquecem o dia",
+    title: "Pausas que <span>aquecem</span> o dia",
     description: "Um espaço acolhedor para desacelerar, trabalhar ou encontrar quem você gosta - com café feito na hora.",
     image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85",
     imageAlt: "Interior acolhedor de uma cafeteria",
@@ -49,7 +49,7 @@ let timer;
 function renderSlide(index) {
   activeSlide = (index + slides.length) % slides.length;
   const slide = slides[activeSlide];
-  hero.title.textContent = slide.title;
+  hero.title.innerHTML = slide.title;
   hero.description.textContent = slide.description;
   hero.image.src = slide.image;
   hero.image.alt = slide.imageAlt;

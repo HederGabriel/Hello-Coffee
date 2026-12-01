@@ -130,9 +130,10 @@ a {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
-.hero h1 em {
+.hero h1 span {
   color: #8C6D5B;
 }
 
@@ -170,6 +171,7 @@ a {
 .see-all {
   font-size: 12px;
   font-weight: 600;
+  border-bottom: 2px solid #c4a391;
 }
 
 .hero-controls {
@@ -247,8 +249,8 @@ a {
 
 .coffee-seal {
   position: absolute;
-  top: 5%;
-  left: 1%;
+  top: 15%;
+  left: 3%;
   width: 108px;
   aspect-ratio: 1;
   border: 0;
