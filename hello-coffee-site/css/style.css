@@ -219,8 +219,13 @@ a {
   font-size: 12px;
   font-weight: 600;
   border-bottom: 2px solid #c4a391;
+  transition: border-color 0.2s ease;
 }
 
+.text-link:hover,
+.see-all:hover {
+  border-bottom-color: #8f6c5a;
+}
 .hero-controls {
   display: flex;
   align-items: center;
