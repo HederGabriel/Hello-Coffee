@@ -2,32 +2,32 @@ const slides = [
   {
     title: "O seu café <span>especial</span> começa aqui",
     description: "Grãos selecionados, extração precisa e momentos acolhedores para acompanhar o seu dia.",
-    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85",
+    image: "assets/home/hero-1.png",
     imageAlt: "Barista preparando café especial",
     primaryLabel: "Explorar Cardápio",
-    primaryHref: "#cardapio",
+    primaryHref: "cardapio.html",
     secondaryLabel: "Nossa história",
-    secondaryHref: "#sobre"
+    secondaryHref: "sobre.html"
   },
   {
     title: "Torra fresca, <span>toda</span> semana",
     description: "Microlotes brasileiros torrados em pequenas levas para revelar notas de chocolate, frutas e caramelo.",
-    image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=85",
+    image: "assets/home/hero-2.png",
     imageAlt: "Grãos de café torrados e utensílios de preparo",
     primaryLabel: "Conhecer os grãos",
-    primaryHref: "#cardapio",
-    secondaryLabel: "Assinatura mensal",
-    secondaryHref: "#sobre"
+    primaryHref: "cardapio.html",
+    secondaryLabel: "Origem e torra",
+    secondaryHref: "sobre.html"
   },
   {
     title: "Pausas que <span>aquecem</span> o dia",
     description: "Um espaço acolhedor para desacelerar, trabalhar ou encontrar quem você gosta - com café feito na hora.",
-    image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=85",
+    image: "assets/home/hero-3.png",
     imageAlt: "Interior acolhedor de uma cafeteria",
     primaryLabel: "Encontrar uma loja",
-    primaryHref: "#contato",
-    secondaryLabel: "Ver horários",
-    secondaryHref: "#contato"
+    primaryHref: "sobre.html#localizacao", // Altere aqui para a página ou âncora desejada
+    secondaryLabel: "Ver cardápio",
+    secondaryHref: "cardapio.html"    // Altere aqui para o segundo destino
   }
 ];
 
