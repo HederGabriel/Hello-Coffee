@@ -1139,7 +1139,28 @@ a {
 }
 
 .contact-column p {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-100);
   margin-bottom: var(--space-075);
+}
+
+.contact-column .material-symbols-outlined {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 19.2px;
+  /* exatamente 12px (font-size) * 1.6 (line-height) */
+  font-size: 16px;
+  line-height: 1;
+  color: var(--sand);
+  transform: translateY(1px);
+}
+
+.contact-column p>span:last-child {
+  display: block;
 }
 
 .contact-icon-spacer {
