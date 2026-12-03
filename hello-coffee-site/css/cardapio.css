@@ -1,0 +1,376 @@
+/* ================= BANNER DO CARDÁPIO (.banner-box) ================= */
+.banner-box {
+  background-color: var(--sand);
+  border-radius: 28px;
+  padding: 20px 56px;
+}
+
+.banner-box .banner {
+  padding-top: 45px;
+  padding-bottom: 45px;
+}
+
+.banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.subtitulo {
+  color: var(--olive);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.banner h1 {
+  font-family: var(--serif);
+  font-size: 55px;
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.banner h1 em {
+  color: var(--mocha);
+  font-weight: 400;
+}
+
+.banner p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 420px;
+  margin-bottom: 25px;
+}
+
+.banner-imagem img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 180px 180px 15px 15px;
+  display: block;
+}
+
+.btn-cafe {
+  display: inline-block;
+  background-color: var(--espresso);
+  color: var(--cream);
+  text-decoration: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-cafe:hover,
+.btn-cafe:focus-visible {
+  background-color: var(--olive);
+  color: var(--white);
+}
+
+/* ================= SEÇÃO CARDÁPIO ================= */
+.secao-cardapio {
+  padding-top: 60px;
+  padding-bottom: 100px;
+}
+
+.titulo-secao {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.titulo-secao h2 {
+  font-family: var(--serif);
+  font-size: 42px;
+  margin: 10px 0;
+}
+
+.titulo-secao p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pesquisa-container {
+  position: relative;
+  z-index: 20;
+  max-width: 400px;
+  width: 100%;
+  margin: 0 auto 30px;
+  background: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: 30px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pesquisa-container input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--espresso);
+}
+
+.pesquisa-autocomplete {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--cream);
+  color: var(--espresso);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--space-250);
+  box-shadow: 0 16px 36px rgba(64, 39, 34, 0.16);
+  padding: var(--space-150);
+  max-height: 340px;
+  overflow-y: auto;
+  display: none;
+  z-index: 30;
+}
+
+.pesquisa-autocomplete.is-open {
+  display: block;
+}
+
+.pesquisa-autocomplete .search-section-label {
+  padding: 2px 6px 8px;
+  margin-bottom: 4px;
+}
+
+.pesquisa-autocomplete .search-suggestions {
+  padding: 0 4px 4px;
+}
+
+.pesquisa-autocomplete .search-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pesquisa-autocomplete .search-item:hover,
+.pesquisa-autocomplete .search-item.is-selected {
+  background: var(--surface-soft);
+}
+
+.pesquisa-autocomplete .search-empty {
+  padding: 16px 10px;
+  font-size: 12px;
+}
+
+.categorias {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.categoria {
+  background: transparent;
+  border: 1px solid var(--sand);
+  border-radius: 30px;
+  color: var(--espresso);
+  padding: 11px 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.categoria:hover,
+.categoria.ativa {
+  background: var(--espresso);
+  color: var(--cream);
+  border-color: var(--espresso);
+}
+
+.card-produto {
+  height: 100%;
+  background: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-produto:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(64, 39, 34, 0.08);
+}
+
+.foto-produto {
+  background-color: #fff;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+
+.foto-produto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.foto-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--mocha);
+  gap: 8px;
+  font-size: 12px;
+}
+
+.foto-placeholder .material-symbols-outlined {
+  font-size: 35px;
+}
+
+.info-produto {
+  padding: 15px 18px 20px;
+}
+
+.info-produto small {
+  color: var(--olive);
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.info-produto h3 {
+  font-family: var(--serif);
+  font-size: 21px;
+  margin: 8px 0;
+}
+
+.info-produto p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  min-height: 35px;
+}
+
+.preco {
+  display: block;
+  color: var(--espresso);
+  font-weight: 700;
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+.mensagem-vazia {
+  display: none;
+  text-align: center;
+  padding: 35px;
+  color: var(--mocha);
+}
+
+/* ================= RESPONSIVIDADE DO CARDÁPIO ================= */
+@media (max-width: 991.98px) {
+  .banner-box {
+    padding: 16px 32px;
+    border-radius: 22px;
+  }
+
+  .banner-box .banner {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .banner {
+    gap: 32px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .banner h1 {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 768px) {
+  .banner {
+    grid-template-columns: 1fr;
+    padding-top: 36px;
+    padding-bottom: 44px;
+    gap: 28px;
+  }
+
+  .banner p {
+    max-width: 100%;
+  }
+
+  .banner h1 {
+    font-size: 38px;
+  }
+
+  .banner-imagem img {
+    height: 270px;
+    border-radius: 140px 140px 15px 15px;
+  }
+
+  .secao-cardapio {
+    padding-top: 45px;
+    padding-bottom: 70px;
+  }
+
+  .titulo-secao h2 {
+    font-size: 34px;
+  }
+
+  .categorias {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .banner-box {
+    padding: 12px 20px;
+    border-radius: 18px;
+  }
+
+  .banner-box .banner {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .banner h1 {
+    font-size: 32px;
+    margin: 14px 0;
+  }
+
+  .banner-imagem img {
+    height: 230px;
+    border-radius: 110px 110px 12px 12px;
+  }
+
+  .btn-cafe {
+    width: 100%;
+    text-align: center;
+  }
+
+  .titulo-secao h2 {
+    font-size: 30px;
+  }
+
+  .categoria {
+    padding: 9px 16px;
+  }
+
+  .foto-produto {
+    height: 195px;
+  }
+}

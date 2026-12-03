@@ -1,3 +1,4 @@
+/* ================== DADOS DO HERO (HOME) ================== */
 const slides = [
   {
     title: "O seu café <span>especial</span> começa aqui",
@@ -25,12 +26,277 @@ const slides = [
     image: "assets/home/hero-3.png",
     imageAlt: "Interior acolhedor de uma cafeteria",
     primaryLabel: "Encontrar uma loja",
-    primaryHref: "sobre.html#localizacao", // Altere aqui para a página ou âncora desejada
+    primaryHref: "sobre.html#localizacao",
     secondaryLabel: "Ver cardápio",
-    secondaryHref: "cardapio.html"    // Altere aqui para o segundo destino
+    secondaryHref: "cardapio.html"
   }
 ];
 
+/* ================== UTILITÁRIOS ================== */
+function formatarPreco(preco) {
+  return preco.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+}
+
+function normalizeText(text) {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function criarSlug(texto) {
+  return normalizeText(texto)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+const categoriasLabel = {
+  gelados: "Bebidas geladas",
+  quentes: "Bebidas quentes",
+  doces: "Doces",
+  salgados: "Salgados",
+  combos: "Combos"
+};
+
+/* ================== LISTA DE PRODUTOS DO CARDÁPIO ================== */
+const produtos = [
+  {
+    nome: "Ice Caramelo",
+    categoria: "gelados",
+    descricao: "Café gelado com leite e calda de caramelo.",
+    preco: 16.00,
+    imagem: "caramelo.jpeg",
+    sobre:
+      "O Ice Caramelo une a intensidade do café à suavidade do leite, finalizado com o sabor marcante e adocicado do caramelo. Servido gelado, é uma opção equilibrada para quem gosta de bebidas à base de café com um toque doce.",
+    ingredientes: ["Espresso", "Leite", "Calda de caramelo", "Gelo"],
+    preparo:
+      "Preparado com café espresso, leite gelado, gelo e calda de caramelo, criando uma bebida cremosa e refrescante."
+  },
+  {
+    nome: "Ice Matcha Latte",
+    categoria: "gelados",
+    descricao: "Matcha combinado com leite gelado.",
+    preco: 18.00,
+    imagem: "matcha.jpeg",
+    sobre:
+      "O Ice Matcha Latte traz notas vegetais suaves e equilibradas do chá verde matcha harmonizadas com a cremosidade do leite gelado. Uma bebida refrescante, leve e cheia de personalidade.",
+    ingredientes: ["Matcha", "Água filtrada", "Leite gelado", "Gelo"],
+    preparo:
+      "O matcha é peneirado, dissolvido e batido até formar espuma leve, sendo servido sobre leite gelado e cubos de gelo."
+  },
+  {
+    nome: "Strawberry Juice",
+    categoria: "gelados",
+    descricao: "Suco refrescante de morango.",
+    preco: 12.00,
+    imagem: "morango.jpeg",
+    sobre:
+      "Natural, vibrante e refrescante, o Strawberry Juice preserva o frescor e a acidez equilibrada dos morangos selecionados, perfeito para acompanhar qualquer momento do dia.",
+    ingredientes: ["Morangos selecionados", "Água gelada", "Gelo"],
+    preparo:
+      "Batido na hora com morangos frescos e água gelada, servido imediatamente com gelo para manter todo o frescor."
+  },
+  {
+    nome: "Orange Juice",
+    categoria: "gelados",
+    descricao: "Suco natural de laranja.",
+    preco: 10.00,
+    imagem: "laranja.jpeg",
+    sobre:
+      "Clássico e revitalizante, o Orange Juice é espremido na hora com laranjas doces e suculentas, entregando sabor cítrico natural sem adição de conservantes.",
+    ingredientes: ["Laranjas frescas", "Gelo (opcional)"],
+    preparo:
+      "Laranjas selecionadas são espremidas no momento do pedido e servidas frescas na temperatura ideal."
+  },
+  {
+    nome: "Frappe",
+    categoria: "gelados",
+    descricao: "Bebida cremosa batida com gelo.",
+    preco: 18.00,
+    imagem: "chocolate.jpeg",
+    sobre:
+      "Encorpado, gelado e aveludado, o Frappe combina o sabor intenso do chocolate e do café em uma textura cremosa irresistível para dias quentes ou pausas doces.",
+    ingredientes: ["Espresso", "Leite", "Calda de chocolate", "Gelo"],
+    preparo:
+      "Todos os ingredientes são batidos juntos com gelo até atingir textura cremosa e homogênea, finalizado com calda."
+  },
+  {
+    nome: "Espresso",
+    categoria: "quentes",
+    descricao: "Café concentrado, intenso e aromático.",
+    preco: 7.00,
+    imagem: "espresso.jpeg",
+    sobre:
+      "A essência da Hello Coffee! em sua forma mais pura. Extraído sob pressão ideal para revelar crema dourada, corpo aveludado e notas marcantes dos nossos grãos especiais.",
+    ingredientes: ["Grãos de café especial 100% Arábica", "Água filtrada"],
+    preparo:
+      "Moído na hora e extraído em máquina de espresso com controle preciso de temperatura, tempo e pressão."
+  },
+  {
+    nome: "Americano",
+    categoria: "quentes",
+    descricao: "Espresso suavizado com água quente.",
+    preco: 9.00,
+    imagem: "hot americano.jpeg",
+    sobre:
+      "Para quem aprecia uma xícara mais longa sem abrir mão da complexidade aromática do espresso. Suave, limpo e reconfortante do primeiro ao último gole.",
+    ingredientes: ["Espresso duplo", "Água quente filtrada"],
+    preparo:
+      "Preparamos uma extração fresca de espresso e adicionamos água quente na proporção ideal para preservar a crema."
+  },
+  {
+    nome: "Cappuccino",
+    categoria: "quentes",
+    descricao: "Café com leite vaporizado e espuma cremosa.",
+    preco: 14.00,
+    imagem: "cappucino.jpeg",
+    sobre:
+      "Equilíbrio perfeito entre a intensidade do espresso, a doçura natural do leite vaporizado e uma camada generosa de microespuma aveludada.",
+    ingredientes: ["Espresso", "Leite integral", "Toque de cacau em pó (opcional)"],
+    preparo:
+      "O leite é vaporizado até atingir textura sedosa e vertido sobre o espresso recém-extraído."
+  },
+  {
+    nome: "Latte",
+    categoria: "quentes",
+    descricao: "Espresso com leite vaporizado.",
+    preco: 14.00,
+    imagem: "latte.jpeg",
+    sobre:
+      "Suave e reconfortante, o Latte destaca a cremosidade do leite vaporizado com uma base delicada de espresso, ideal para começar a manhã com calma.",
+    ingredientes: ["Espresso", "Leite vaporizado"],
+    preparo:
+      "Extraímos o espresso na xícara e finalizamos com leite vaporizado cremoso e fina camada de espuma."
+  },
+  {
+    nome: "Hot Chocolate",
+    categoria: "quentes",
+    descricao: "Chocolate quente e cremoso.",
+    preco: 15.00,
+    imagem: "Hot chocolate.jpeg",
+    sobre:
+      "Feito para abraçar nos dias mais frescos, nosso Hot Chocolate tem textura densa, brilho intenso e equilíbrio entre o dulçor e o sabor profundo do cacau.",
+    ingredientes: ["Chocolate meio amargo", "Cacau em pó", "Leite vaporizado"],
+    preparo:
+      "O chocolate é derretido e incorporado ao leite vaporizado até atingir cremosidade encorpada."
+  },
+  {
+    nome: "Chá",
+    categoria: "quentes",
+    descricao: "Uma bebida leve e aconchegante.",
+    preco: 8.00,
+    imagem: "cha.jpeg",
+    sobre:
+      "Uma pausa aromática e delicada. Nossas infusões são selecionadas para oferecer aroma envolvente, sabor limpo e sensação de bem-estar.",
+    ingredientes: ["Blends selecionados de ervas ou folhas", "Água filtrada"],
+    preparo:
+      "Infusionado na temperatura e no tempo exatos de cada erva para extrair aroma e sabor sem amargor."
+  },
+  {
+    nome: "Croissant",
+    categoria: "doces",
+    descricao: "Massa folhada dourada e amanteigada.",
+    preco: 12.00,
+    imagem: "croissants.jpeg",
+    sobre:
+      "Casquinha crocante e dourada por fora, camadas leves e alveoladas por dentro. Nosso croissant artesanal é assado diariamente na casa para acompanhar seu café.",
+    ingredientes: ["Farinha de trigo", "Manteiga extra", "Leite", "Fermento natural", "Açúcar", "Sal"],
+    preparo:
+      "Massa laminada artesanalmente com manteiga, fermentada lentamente e assada até dourar."
+  },
+  {
+    nome: "Torta Doce",
+    categoria: "doces",
+    descricao: "Deliciosa fatia de torta. Consulte os sabores.",
+    preco: 16.00,
+    imagem: "torta.jpeg",
+    sobre:
+      "Fatias generosas preparadas com bases crocantes e recheios cremosos que variam conforme a seleção fresca da nossa vitrine do dia.",
+    ingredientes: ["Base amanteigada", "Recheio cremoso do dia", "Cobertura artesanal"],
+    preparo:
+      "Produzida artesanalmente em pequenas fornadas e servida fresca diretamente da nossa vitrine."
+  },
+  {
+    nome: "Bolo do Dia",
+    categoria: "doces",
+    descricao: "Bolo caseiro com sabor especial do dia.",
+    preco: 12.00,
+    imagem: "bolo de chocolate.jpeg",
+    sobre:
+      "Massa fofinha, úmida e cheia de afeto, com receita caseira que muda ao longo da semana para surpreender quem passa por aqui.",
+    ingredientes: ["Farinha de trigo", "Ovos", "Manteiga", "Açúcar", "Ingrediente especial do dia"],
+    preparo:
+      "Assado todas as manhãs em nossa cozinha e servido em fatias macias na temperatura ambiente ou levemente aquecido."
+  },
+  {
+    nome: "Pão de Queijo",
+    categoria: "salgados",
+    descricao: "Pão de queijo quentinho e macio.",
+    preco: 8.00,
+    imagem: "Pão de queijo.jpeg",
+    sobre:
+      "Receita mineira clássica com casquinha levemente crocante e interior elástico, macio e rico em queijo curado. O par perfeito para um espresso.",
+    ingredientes: ["Polvilho doce e azedo", "Queijo meia cura", "Leite", "Ovos", "Óleo", "Sal"],
+    preparo:
+      "Assado em fornadas contínuas ao longo do dia para chegar sempre quentinho e dourado à sua mesa."
+  },
+  {
+    nome: "Empada",
+    categoria: "salgados",
+    descricao: "Massa assada com recheio saboroso.",
+    preco: 9.00,
+    imagem: "empadas.jpeg",
+    sobre:
+      "Massa podre delicada que derrete na boca, recheada generosamente com temperos caseiros equilibrados para um lanche rápido e saboroso.",
+    ingredientes: ["Farinha de trigo", "Manteiga", "Ovos", "Recheio temperado da casa"],
+    preparo:
+      "Modelada artesanalmente, pincelada com gema e assada até ficar dourada e aromática."
+  },
+  {
+    nome: "Enroladinho",
+    categoria: "salgados",
+    descricao: "Salgado assado, macio e saboroso.",
+    preco: 9.00,
+    imagem: "enroladinho.jpeg",
+    sobre:
+      "Massa leve, macia e dourada envolvendo um recheio suculento e bem temperado. Prático e reconfortante para qualquer hora do dia.",
+    ingredientes: ["Farinha de trigo", "Leite", "Manteiga", "Fermento biológico", "Recheio especial"],
+    preparo:
+      "Enrolado manualmente após a fermentação da massa e assado no forno até ficar macio por dentro e dourado por fora."
+  }
+].map((produto) => ({
+  ...produto,
+  slug: produto.slug || criarSlug(produto.nome)
+}));
+
+/* ================== ITENS ESPECIAIS / COMBOS (FORA DO CARDÁPIO) ================== */
+const itensEspeciais = [
+  {
+    nome: "Combo Manhã Especial",
+    slug: "combo-manha-especial",
+    categoria: "combos",
+    descricao: "Cappuccino cremoso com croissant de manteiga artesanal, assado na casa todas as manhãs.",
+    preco: 24.90,
+    imagem: "combo-1.png",
+    imagemUrl: "assets/home/combo-1.png",
+    sobre:
+      "Disponível até às 11h todos os dias, o Combo Manhã Especial reúne um cappuccino cremoso e um croissant de manteiga folhado e assado na casa com 20% de desconto em relação aos itens avulsos.",
+    ingredientes: [
+      "Cappuccino (espresso e leite vaporizado)",
+      "Croissant artesanal de manteiga"
+    ],
+    preparo:
+      "O cappuccino é preparado na hora com espresso e leite vaporizado cremoso, acompanhado de croissant recém-assado."
+  }
+].map((item) => ({
+  ...item,
+  slug: item.slug || criarSlug(item.nome)
+}));
+
+/* ================== SLIDER DO HERO (HOME) ================== */
 const hero = {
   title: document.querySelector("#heroTitle"),
   description: document.querySelector("#heroDescription"),
@@ -91,6 +357,7 @@ if (hero.previous && hero.next && hero.title) {
   restartAutoPlay();
 }
 
+/* ================== INTERAÇÕES DA HOME ================== */
 const coffeeSeal = document.querySelector(".coffee-seal");
 if (coffeeSeal) {
   coffeeSeal.addEventListener("click", () => {
@@ -99,6 +366,23 @@ if (coffeeSeal) {
   });
 }
 
+const heartBtn = document.querySelector(".coffee-tag .tag-heart");
+if (heartBtn) {
+  heartBtn.addEventListener("click", () => {
+    const isLiked = heartBtn.classList.toggle("is-liked");
+    heartBtn.setAttribute("aria-pressed", String(isLiked));
+
+    heartBtn.classList.remove("is-beating");
+    void heartBtn.offsetWidth;
+    heartBtn.classList.add("is-beating");
+  });
+
+  heartBtn.addEventListener("animationend", () => {
+    heartBtn.classList.remove("is-beating");
+  });
+}
+
+/* ================== NAVBAR (MOBILE E LINK ATIVO) ================== */
 const navToggle = document.querySelector(".navbar-toggler");
 const navIcon = navToggle?.querySelector(".material-symbols-outlined");
 const mainNav = document.querySelector("#mainNav");
@@ -116,78 +400,96 @@ if (navToggle && navIcon && mainNav) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const heartBtn = document.querySelector(".coffee-tag .tag-heart");
-  if (!heartBtn) return;
-
-  heartBtn.addEventListener("click", () => {
-    const isLiked = heartBtn.classList.toggle("is-liked");
-    heartBtn.setAttribute("aria-pressed", String(isLiked));
-
-    // Reinicia a animação de batida mesmo em cliques rápidos
-    heartBtn.classList.remove("is-beating");
-    void heartBtn.offsetWidth;
-    heartBtn.classList.add("is-beating");
-  });
-
-  heartBtn.addEventListener("animationend", () => {
-    heartBtn.classList.remove("is-beating");
+  const paginaAtual = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
+    const destino = link.getAttribute("href");
+    link.classList.toggle("active", destino === paginaAtual);
   });
 });
 
-/*==================SEARCH==================*/ 
-const menuItems = [
-  {
-    id: "cappuccino-cremoso",
-    name: "Cappuccino Cremoso",
-    category: "Cafés Especiais",
-    price: "R$ 16,50",
-    description: "Espresso duplo, leite vaporizado aveludado e toque de cacau.",
-    image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80",
-    url: "produto.html?id=cappuccino-cremoso"
-  },
-  {
-    id: "croissant-manteiga",
-    name: "Croissant de Manteiga",
-    category: "Padaria & Doces",
-    price: "R$ 14,90",
-    description: "Massa folhada artesanal assada na casa todas as manhãs.",
-    image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=80",
-    url: "produto.html?id=croissant-manteiga"
-  },
-  {
-    id: "mantiqueira-de-minas",
-    name: "Microlote Mantiqueira de Minas",
-    category: "Grãos & Filtrados",
-    price: "R$ 48,00",
-    description: "Fermentação natural com notas de mel, laranja e cacau. Grãos ou moído.",
-    image: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=400&q=80",
-    url: "produto.html?id=mantiqueira-de-minas"
-  },
-  {
-    id: "v60-filtrado",
-    name: "Café Filtrado V60",
-    category: "Métodos Filtrados",
-    price: "R$ 15,00",
-    description: "Extração limpa e aromática preparada na hora no Hario V60.",
-    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80",
-    url: "produto.html?id=v60-filtrado"
-  }
-];
+/* ================== CATÁLOGO DO CARDÁPIO ================== */
+const listaProdutos = document.getElementById("lista-produtos");
+const pesquisa = document.getElementById("pesquisa");
+const mensagemVazia = document.getElementById("mensagem-vazia");
+const botoesCategoria = document.querySelectorAll(".categoria");
 
-const popularTerms = ["Cappuccino", "Croissant", "Mantiqueira", "V60"];
+let categoriaAtual = "todos";
+
+function mostrarProdutos() {
+  if (!listaProdutos || !pesquisa || !mensagemVazia) return;
+
+  const textoPesquisa = normalizeText(pesquisa.value.trim());
+
+  const produtosFiltrados = produtos.filter((produto) => {
+    const correspondeCategoria =
+      categoriaAtual === "todos" || produto.categoria === categoriaAtual;
+
+    const correspondePesquisa =
+      !textoPesquisa ||
+      normalizeText(`${produto.nome} ${produto.categoria} ${produto.descricao}`).includes(
+        textoPesquisa
+      );
+
+    return correspondeCategoria && correspondePesquisa;
+  });
+
+  listaProdutos.innerHTML = "";
+
+  produtosFiltrados.forEach((produto) => {
+    const urlProduto = `produto.html?item=${encodeURIComponent(produto.slug)}`;
+
+    listaProdutos.innerHTML += `
+      <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+        <a href="${urlProduto}" class="card-produto d-block text-decoration-none text-reset h-100">
+          <div class="foto-produto">
+            <img
+              src="assets/cardapio/${produto.imagem}"
+              alt="${produto.nome}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <div class="foto-placeholder" style="display:none">
+              <span class="material-symbols-outlined">add_a_photo</span>
+              Adicione a foto
+            </div>
+          </div>
+          <div class="info-produto">
+            <small>${categoriasLabel[produto.categoria] || produto.categoria}</small>
+            <h3>${produto.nome}</h3>
+            <p>${produto.descricao}</p>
+            <span class="preco">${formatarPreco(produto.preco)}</span>
+          </div>
+        </a>
+      </div>
+    `;
+  });
+
+  mensagemVazia.style.display = produtosFiltrados.length === 0 ? "block" : "none";
+}
+
+if (listaProdutos && pesquisa && mensagemVazia) {
+  botoesCategoria.forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const ativaAtual = document.querySelector(".categoria.ativa");
+      if (ativaAtual) ativaAtual.classList.remove("ativa");
+
+      botao.classList.add("ativa");
+      categoriaAtual = botao.dataset.categoria;
+      mostrarProdutos();
+    });
+  });
+
+  pesquisa.addEventListener("input", mostrarProdutos);
+  mostrarProdutos();
+}
+
+/* ================== MODAL DE BUSCA GLOBAL ================== */
+const popularTerms = ["Cappuccino", "Croissant", "Matcha", "Pão de Queijo"];
 
 const searchTriggers = document.querySelectorAll('.round-action[aria-label="Pesquisar"]');
 const searchModal = document.querySelector("#searchModal");
 const searchInput = document.querySelector("#menuSearchInput");
 const searchResults = document.querySelector("#searchResults");
 const closeSearchBtn = document.querySelector("#closeSearchBtn");
-
-function normalizeText(text) {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-}
 
 function renderSearchResults(query = "") {
   if (!searchResults || !searchInput) return;
@@ -210,8 +512,9 @@ function renderSearchResults(query = "") {
     return;
   }
 
-  const matches = menuItems.filter((item) => {
-    const searchable = normalizeText(`${item.name} ${item.category} ${item.description}`);
+  const matches = produtos.filter((item) => {
+    const categoriaTexto = categoriasLabel[item.categoria] || item.categoria;
+    const searchable = normalizeText(`${item.nome} ${item.categoria} ${categoriaTexto} ${item.descricao}`);
     return searchable.includes(cleaned);
   });
 
@@ -228,16 +531,20 @@ function renderSearchResults(query = "") {
   searchResults.innerHTML = `
     <div class="search-section-label">Resultados (${matches.length})</div>
     <div class="d-flex flex-column gap-1">
-      ${matches.map((item) => `
-        <a class="search-item" href="${item.url}">
-          <img src="${item.image}" alt="${item.name}">
-          <div class="search-item-info">
-            <strong>${item.name}</strong>
-            <span>${item.category} · ${item.description}</span>
-          </div>
-          <span class="search-item-price">${item.price}</span>
-        </a>
-      `).join("")}
+      ${matches.map((item) => {
+        const destino = `produto.html?item=${encodeURIComponent(item.slug)}`;
+
+        return `
+          <a class="search-item" href="${destino}">
+            <img src="assets/cardapio/${item.imagem}" alt="${item.nome}" onerror="this.style.display='none';">
+            <div class="search-item-info">
+              <strong>${item.nome}</strong>
+              <span>${categoriasLabel[item.categoria] || item.categoria} · ${item.descricao}</span>
+            </div>
+            <span class="search-item-price">${formatarPreco(item.preco)}</span>
+          </a>
+        `;
+      }).join("")}
     </div>
   `;
 }
@@ -280,3 +587,153 @@ document.addEventListener("keydown", (e) => {
     closeSearch();
   }
 });
+
+/* ================== APLICA BUSCA DA URL (EX.: ?busca=Cappuccino) ================== */
+const buscaUrl = new URLSearchParams(window.location.search).get("busca");
+if (buscaUrl && pesquisa && listaProdutos) {
+  pesquisa.value = buscaUrl;
+  mostrarProdutos();
+}
+
+/* ================== AUTOCOMPLETE CUSTOMIZADO (#pesquisa) ================== */
+if (pesquisa && listaProdutos) {
+  const pesquisaContainer = pesquisa.closest(".pesquisa-container");
+  const autocompleteBox = document.createElement("div");
+  autocompleteBox.className = "pesquisa-autocomplete";
+  autocompleteBox.id = "pesquisaAutocomplete";
+  autocompleteBox.setAttribute("role", "listbox");
+  autocompleteBox.setAttribute("aria-label", "Sugestões de produtos");
+
+  if (pesquisaContainer) {
+    pesquisaContainer.appendChild(autocompleteBox);
+  }
+
+  let activeSuggestionIndex = -1;
+
+  function closeAutocomplete() {
+    autocompleteBox.classList.remove("is-open");
+    activeSuggestionIndex = -1;
+  }
+
+  function openAutocomplete() {
+    renderAutocomplete();
+    autocompleteBox.classList.add("is-open");
+  }
+
+  function selectSuggestion(nomeProduto) {
+    pesquisa.value = nomeProduto;
+    mostrarProdutos();
+    closeAutocomplete();
+  }
+
+  function updateSuggestionHighlight(items) {
+    items.forEach((el, idx) => {
+      el.classList.toggle("is-selected", idx === activeSuggestionIndex);
+    });
+  }
+
+  function renderAutocomplete() {
+    const cleaned = normalizeText(pesquisa.value.trim());
+    activeSuggestionIndex = -1;
+
+    if (!cleaned) {
+      autocompleteBox.innerHTML = `
+        <div class="search-section-label">Mais buscados no cardápio</div>
+        <div class="search-suggestions">
+          ${popularTerms
+            .map(
+              (term) =>
+                `<button type="button" class="search-chip" data-suggest="${term}">${term}</button>`
+            )
+            .join("")}
+        </div>
+      `;
+
+      autocompleteBox.querySelectorAll("[data-suggest]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          selectSuggestion(chip.dataset.suggest);
+          pesquisa.focus();
+        });
+      });
+      return;
+    }
+
+    const matches = produtos.filter((item) => {
+      const categoriaTexto = categoriasLabel[item.categoria] || item.categoria;
+      const searchable = normalizeText(
+        `${item.nome} ${item.categoria} ${categoriaTexto} ${item.descricao}`
+      );
+      return searchable.includes(cleaned);
+    });
+
+    if (!matches.length) {
+      autocompleteBox.innerHTML = `
+        <div class="search-empty">
+          <p class="mb-0">Nenhum produto encontrado para "<strong>${pesquisa.value}</strong>".</p>
+        </div>
+      `;
+      return;
+    }
+
+    autocompleteBox.innerHTML = `
+      <div class="search-section-label">Sugestões (${matches.length})</div>
+      <div class="d-flex flex-column gap-1">
+        ${matches
+          .slice(0, 6)
+          .map(
+            (item) => `
+          <button type="button" class="search-item" role="option" data-product-name="${item.nome}">
+            <img src="assets/cardapio/${item.imagem}" alt="${item.nome}" onerror="this.style.display='none';">
+            <div class="search-item-info">
+              <strong>${item.nome}</strong>
+              <span>${categoriasLabel[item.categoria] || item.categoria} · ${item.descricao}</span>
+            </div>
+            <span class="search-item-price">${formatarPreco(item.preco)}</span>
+          </button>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+
+    autocompleteBox.querySelectorAll("[data-product-name]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectSuggestion(btn.dataset.productName);
+      });
+    });
+  }
+
+  pesquisa.addEventListener("focus", openAutocomplete);
+  pesquisa.addEventListener("input", () => {
+    mostrarProdutos();
+    openAutocomplete();
+  });
+
+  pesquisa.addEventListener("keydown", (e) => {
+    if (!autocompleteBox.classList.contains("is-open")) return;
+
+    const optionButtons = [...autocompleteBox.querySelectorAll("[data-product-name]")];
+
+    if (e.key === "ArrowDown" && optionButtons.length) {
+      e.preventDefault();
+      activeSuggestionIndex = (activeSuggestionIndex + 1) % optionButtons.length;
+      updateSuggestionHighlight(optionButtons);
+    } else if (e.key === "ArrowUp" && optionButtons.length) {
+      e.preventDefault();
+      activeSuggestionIndex =
+        (activeSuggestionIndex - 1 + optionButtons.length) % optionButtons.length;
+      updateSuggestionHighlight(optionButtons);
+    } else if (e.key === "Enter" && activeSuggestionIndex >= 0 && optionButtons[activeSuggestionIndex]) {
+      e.preventDefault();
+      selectSuggestion(optionButtons[activeSuggestionIndex].dataset.productName);
+    } else if (e.key === "Escape") {
+      closeAutocomplete();
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (pesquisaContainer && !pesquisaContainer.contains(e.target)) {
+      closeAutocomplete();
+    }
+  });
+}

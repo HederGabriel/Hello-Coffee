@@ -12,7 +12,7 @@
   --border-warm: #D8C3B4;
   --border-subtle: #DFCFC3;
   --espresso-hover: #59372F;
-  --white: #FFFFFF;
+  --white: #FBF7F3;
 
   /* Atlassian-style spacing tokens (4px base grid) */
   --space-0: 0px;
@@ -1477,6 +1477,10 @@ a {
   }
 
   .hero-visual {
+    display: none;
+  }
+
+  .banner-imagem {
     display: none;
   }
 

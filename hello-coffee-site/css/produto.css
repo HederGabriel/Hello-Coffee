@@ -1,0 +1,423 @@
+/* ================= PÁGINA DE PRODUTO (.pagina-produto) ================= */
+.pagina-produto {
+  padding-top: var(--space-400);
+  padding-bottom: var(--space-1000);
+  color: var(--espresso);
+  font-family: var(--sans);
+}
+
+.pagina-produto .material-symbols-outlined {
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* Etiquetas superiores (ex.: BEBIDAS GELADAS, FEITO PARA VOCÊ) */
+.pagina-produto .produto-etiqueta {
+  display: inline-block;
+  color: var(--olive);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* ---------- DESTAQUE DO PRODUTO ---------- */
+.pagina-produto .produto-destaque {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: var(--space-600);
+  background-color: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: 28px;
+  padding: var(--space-500) var(--space-600);
+  margin-bottom: var(--space-600);
+}
+
+.pagina-produto .produto-conteudo {
+  min-width: 0;
+}
+
+.pagina-produto .produto-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.pagina-produto .produto-breadcrumb a {
+  color: var(--mocha);
+  font-weight: 500;
+}
+
+.pagina-produto .produto-breadcrumb a:hover,
+.pagina-produto .produto-breadcrumb a:focus-visible {
+  color: var(--espresso);
+  text-decoration: underline;
+}
+
+.pagina-produto .produto-conteudo h1 {
+  font-family: var(--serif);
+  font-size: 3rem;
+  line-height: 1.15;
+  color: var(--espresso);
+  margin: var(--space-0) var(--space-0) var(--space-200);
+}
+
+.pagina-produto .produto-resumo {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  max-width: 520px;
+  margin: var(--space-0) var(--space-0) 22px;
+}
+
+.pagina-produto .produto-preco {
+  font-family: var(--serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--espresso);
+  margin: var(--space-0) var(--space-0) 26px;
+}
+
+.pagina-produto .btn-produto,
+.pagina-produto .btn-promocoes {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--espresso);
+  color: var(--white);
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.pagina-produto .btn-produto:hover,
+.pagina-produto .btn-produto:focus-visible,
+.pagina-produto .btn-promocoes:hover,
+.pagina-produto .btn-promocoes:focus-visible {
+  background-color: var(--olive);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.pagina-produto .btn-produto .material-symbols-outlined,
+.pagina-produto .btn-promocoes .material-symbols-outlined {
+  font-size: 18px;
+}
+
+/* Imagem principal controlada */
+.pagina-produto .produto-foto {
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 4 / 4.3;
+  margin: var(--space-0) auto;
+  border-radius: 210px 210px var(--space-250) var(--space-250);
+  overflow: hidden;
+  background-color: var(--cream);
+  border: 1px solid var(--sand);
+}
+
+.pagina-produto .produto-foto img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- SOBRE O PRODUTO ---------- */
+.pagina-produto .produto-sobre {
+  background-color: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: var(--space-300);
+  padding: var(--space-500) var(--space-600);
+  margin-bottom: var(--space-700, 56px);
+}
+
+.pagina-produto .produto-sobre-texto {
+  max-width: 820px;
+}
+
+.pagina-produto .produto-sobre h2 {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin: var(--space-050) var(--space-0) var(--space-200);
+}
+
+.pagina-produto .produto-sobre-texto>p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  margin: var(--space-0) var(--space-0) var(--space-400);
+}
+
+.pagina-produto .produto-detalhes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  padding-top: var(--space-300);
+  border-top: 1px solid rgba(217, 190, 167, 0.55);
+}
+
+.pagina-produto .produto-detalhes h3 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  margin: var(--space-0) var(--space-0) var(--space-150);
+  color: var(--espresso);
+}
+
+.pagina-produto .produto-detalhes ul,
+.pagina-produto .produto-detalhes p {
+  margin: var(--space-0);
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.pagina-produto .produto-detalhes ul {
+  padding-left: 18px;
+}
+
+/* ---------- OUTROS PRODUTOS ---------- */
+.pagina-produto .produto-outros {
+  margin-bottom: var(--space-700, 56px);
+}
+
+.pagina-produto .outros-cabecalho {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-200);
+  margin-bottom: 28px;
+}
+
+.pagina-produto .outros-cabecalho h2 {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin: var(--space-050) var(--space-0) var(--space-0);
+}
+
+.pagina-produto .link-cardapio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-075);
+  color: var(--espresso);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.pagina-produto .link-cardapio:hover,
+.pagina-produto .link-cardapio:focus-visible {
+  color: var(--mocha);
+  transform: translateX(3px);
+}
+
+.pagina-produto .link-cardapio .material-symbols-outlined {
+  font-size: 18px;
+}
+
+/* Cards de outros produtos com altura e imagem travadas */
+.pagina-produto .outro-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: 18px;
+  overflow: hidden;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pagina-produto .outro-card:hover,
+.pagina-produto .outro-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--mocha);
+  box-shadow: 0 12px 24px rgba(64, 39, 34, 0.1);
+}
+
+.pagina-produto .outro-foto {
+  width: 100%;
+  height: 230px;
+  padding: var(--space-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(217, 190, 167, 0.45);
+  flex-shrink: 0;
+}
+
+.pagina-produto .outro-foto img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.pagina-produto .outro-card:hover .outro-foto img {
+  transform: scale(1.04);
+}
+
+.pagina-produto .outro-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px var(--space-250) 22px;
+}
+
+.pagina-produto .outro-info span {
+  color: var(--olive);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pagina-produto .outro-info h3 {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: var(--espresso);
+  margin: var(--space-075) var(--space-0) var(--space-150);
+}
+
+.pagina-produto .outro-info strong {
+  margin-top: auto;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+/* ---------- PROMOÇÕES (ASIDE) ---------- */
+.pagina-produto .produto-promocao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-300) var(--space-400);
+  background-color: var(--sand);
+  border-radius: var(--space-300);
+  padding: var(--space-400) var(--space-500);
+}
+
+.pagina-produto .promocao-icone {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--white);
+  color: var(--espresso);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+
+.pagina-produto .produto-promocao h2 {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: var(--space-025) var(--space-0) var(--space-075);
+  color: var(--espresso);
+}
+
+.pagina-produto .produto-promocao p {
+  margin: var(--space-0);
+  color: var(--espresso);
+  opacity: 0.85;
+  font-size: 0.92rem;
+}
+
+.pagina-produto .btn-promocoes {
+  gap: var(--space-100);
+  padding: 13px var(--space-300);
+  white-space: nowrap;
+}
+
+/* ================= RESPONSIVIDADE DA PÁGINA DE PRODUTO ================= */
+@media (max-width: 991.98px) {
+  .pagina-produto .produto-destaque {
+    grid-template-columns: 1fr;
+    gap: var(--space-400);
+    padding: var(--space-400) 28px;
+  }
+
+  .pagina-produto .produto-foto {
+    max-width: 340px;
+  }
+
+  .pagina-produto .produto-sobre {
+    padding: var(--space-400) 28px;
+  }
+
+  .pagina-produto .produto-promocao {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 28px;
+  }
+
+  .pagina-produto .btn-promocoes {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pagina-produto {
+    padding-top: var(--space-250);
+    padding-bottom: 56px;
+  }
+
+  .pagina-produto .produto-destaque,
+  .pagina-produto .produto-sobre,
+  .pagina-produto .produto-promocao {
+    padding: 22px 18px;
+    border-radius: var(--space-250);
+  }
+
+  .pagina-produto .produto-conteudo h1 {
+    font-size: 2.15rem;
+  }
+
+  .pagina-produto .produto-sobre h2,
+  .pagina-produto .outros-cabecalho h2 {
+    font-size: 1.75rem;
+  }
+
+  .pagina-produto .produto-promocao h2 {
+    font-size: 1.45rem;
+  }
+
+  .pagina-produto .produto-detalhes {
+    grid-template-columns: 1fr;
+    gap: var(--space-300);
+  }
+
+  .pagina-produto .produto-foto {
+    max-width: 260px;
+    border-radius: 130px 130px var(--space-200) var(--space-200);
+  }
+
+  .pagina-produto .outro-foto {
+    height: 190px;
+  }
+
+  .pagina-produto .btn-produto,
+  .pagina-produto .btn-promocoes {
+    width: 100%;
+    justify-content: center;
+  }
+}
