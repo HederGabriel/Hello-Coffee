@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Hello Coffee! — café especial, feito com cuidado do grão à xícara.">
-    <title>Microlote Mantiqueira de Minas · Hello Coffee!</title>
+    <meta name="description" content="Chegou o microlote Mantiqueira de Minas na Hello Coffee!">
+    <title>Microlote Mantiqueira de Minas - Hello Coffee!</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -39,9 +39,9 @@
 
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="cardapio.html">Cardápio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="novidades.html">Novidades</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="novidades.html">Novidades</a></li>
                     <li class="nav-item"><a class="nav-link" href="promocoes.html">Promoções</a></li>
                     <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
                 </ul>
@@ -66,26 +66,122 @@
         </nav>
     </header>
 
-    <main class="wrap">
-        <article class="article">
-            <div>
-                <div class="photo"></div>
-                <p class="cap">Grãos crus e torrados do novo microlote · Foto: Hello Coffee!</p>
-            </div>
-            <div>
-                <div class="meta"><span>22 de Nov de 2026</span><span class="tag">Lançamento</span><span>3 min de
-                        leitura</span></div>
-                <h1>Chegou o microlote <em>Mantiqueira</em> de Minas</h1>
-                <div class="rule"></div>
-                <p>Cultivado a 1.350 metros de altitude na Serra da Mantiqueira, este microlote de Catuaí Amarelo passou
-                    por fermentação natural de 72 horas antes da secagem lenta em terreiro suspenso. O resultado é uma
-                    xícara doce e vibrante, com notas de mel, laranja-baía e cacau, corpo sedoso e final longo.</p>
-                <p>Já disponível em todas as nossas lojas, em grãos ou moído para filtrados (250 g). Recomendamos
-                    preparar em V60 ou Chemex — e, no balcão, você pode prová-lo como espresso durante todo o mês.</p>
-                <div class="actions"><a href="novidades.html">← Voltar para Novidades</a><span>Compartilhar</span></div>
-            </div>
-        </article>
+    <main>
+        <div class="container-xl">
+            <article class="article">
+                <figure class="article-media">
+                    <div class="photo">
+                        <img src="assets/home/novidades-1.png"
+                            alt="Grãos selecionados do microlote Mantiqueira de Minas">
+                    </div>
+                    <figcaption class="cap">Grãos crus e torrados do novo microlote · Foto: Hello Coffee!</figcaption>
+                </figure>
+
+                <div class="article-body">
+                    <nav class="article-breadcrumb" aria-label="Navegação estrutural">
+                        <a href="novidades.html">Novidades</a>
+                        <span>+</span>
+                        <span>Lançamento</span>
+                    </nav>
+
+                    <div class="news-meta">
+                        <span class="tag-launch">Lançamento</span>
+                        <time datetime="2026-11-22">22 nov 2026</time>
+                        <small class="read-time">
+                            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                            3 min de leitura
+                        </small>
+                    </div>
+
+                    <h1>Chegou o microlote <em>Mantiqueira</em> de Minas</h1>
+                    <div class="rule"></div>
+
+                    <p>Cultivado a 1.350 metros de altitude na Serra da Mantiqueira, este microlote de Catuaí Amarelo
+                        passou
+                        por fermentação natural de 72 horas antes da secagem lenta em terreiro suspenso. O resultado é
+                        uma
+                        xícara doce e vibrante, com notas de mel, laranja-baía e cacau, corpo sedoso e final longo.</p>
+
+                    <p>Já disponível em todas as nossas lojas, em grãos ou moído para filtrados (250 g). Recomendamos
+                        preparar em V60 ou Chemex — e, no balcão, você pode prová-lo como espresso durante todo o mês.
+                    </p>
+
+                    <div class="actions">
+                        <a class="btn-coffee" href="novidades.html">
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                            Voltar para Novidades
+                        </a>
+                        <button type="button" class="share-btn" id="shareArticleBtn">
+                            <span class="material-symbols-outlined" aria-hidden="true">share</span>
+                            <span>Compartilhar</span>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- OUTRAS NOVIDADES (padrão "Outros produtos" de produto.html) -->
+            <section class="related-news">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-kicker">CONTINUE LENDO</span>
+                        <h2>Outras novidades</h2>
+                    </div>
+                    <a href="novidades.html" class="see-all">Ver todas
+                        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                    </a>
+                </div>
+
+                <div class="row g-4 news-grid">
+                    <div class="col-md-6">
+                        <article class="news-card">
+                            <img src="assets/home/novidades-2.png" alt="Barista preparando café especial">
+                            <div class="news-content">
+                                <div class="news-meta">
+                                    <span class="tag-workshop">Workshop</span>
+                                    <time datetime="2026-11-15">15 nov 2026</time>
+                                </div>
+                                <h3>Aprenda a coar em casa com nossos baristas</h3>
+                                <p>Turmas aos sábados com V60, Chemex e prensa francesa. Vagas limitadas e degustação
+                                    inclusa.</p>
+                                <div class="news-footer">
+                                    <small>
+                                        <span class="material-symbols-outlined" aria-hidden="true">event</span>
+                                        Sábados, 10h
+                                    </small>
+                                    <a href="novidades.html">Ler mais <span class="material-symbols-outlined"
+                                            aria-hidden="true">arrow_forward</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6">
+                        <article class="news-card">
+                            <img src="assets/home/novidades-3.png" alt="Interior acolhedor de cafeteria">
+                            <div class="news-content">
+                                <div class="news-meta">
+                                    <span class="tag-new-store">Nova Loja</span>
+                                    <time datetime="2026-11-08">08 nov 2026</time>
+                                </div>
+                                <h3>Abrimos as portas em Pinheiros</h3>
+                                <p>Uma casa com jardim, bar de filtrados e torrefação à vista. Venha conhecer o nosso
+                                    espaço.</p>
+                                <div class="news-footer">
+                                    <small>
+                                        <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                                        R. dos Pinheiros, 812
+                                    </small>
+                                    <a href="novidades.html">Ler mais <span class="material-symbols-outlined"
+                                            aria-hidden="true">arrow_forward</span></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
+
     <footer class="site-footer" id="contato">
         <div class="container-xl footer-main">
             <div class="footer-brand" id="sobre">
@@ -120,7 +216,7 @@
             <div class="footer-column">
                 <h4>ATENDIMENTO</h4>
                 <a href="#contato">Contato</a>
-                <a href="#contato">Nossas lojas</a>
+                <a href="sobre.html#localizacao">Nossas lojas</a>
                 <a href="#contato">Trabalhe conosco</a>
                 <a href="#contato">Para empresas</a>
                 <a href="#contato">Perguntas frequentes</a>
@@ -168,6 +264,25 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/script.js" defer></script>
+    <script>
+        const shareBtn = document.getElementById('shareArticleBtn');
+        if (shareBtn) {
+            shareBtn.addEventListener('click', async function () {
+                const label = shareBtn.querySelector('span:last-child');
+                if (navigator.share) {
+                    try {
+                        await navigator.share({ title: document.title, url: window.location.href });
+                        return;
+                    } catch (_) { /* cancelado pelo usuário */ }
+                }
+                if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(window.location.href);
+                    label.textContent = 'Link copiado!';
+                    setTimeout(() => { label.textContent = 'Compartilhar'; }, 2000);
+                }
+            });
+        }
+    </script>
 </body>
 
 </html>
