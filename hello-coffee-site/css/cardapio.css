@@ -209,6 +209,7 @@
 }
 
 .foto-produto {
+  position: relative;
   background-color: #fff;
   width: 100%;
   height: 230px;
@@ -221,6 +222,20 @@
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+.selo-promo-card {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  background: var(--espresso);
+  color: var(--cream);
+  border-radius: 30px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .foto-placeholder {
@@ -261,6 +276,22 @@
   font-size: 11px;
   line-height: 1.6;
   min-height: 35px;
+}
+
+.preco-cardapio {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.preco-cardapio del {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.preco-cardapio .preco {
+  margin-top: 0;
 }
 
 .preco {
