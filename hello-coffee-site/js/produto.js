@@ -1,4 +1,3 @@
-
 /* ================== PÁGINA DINÂMICA DE PRODUTO ================== */
 document.addEventListener("DOMContentLoaded", () => {
   const listaProdutosBase =
@@ -154,14 +153,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     outrosContainer.innerHTML = sugestoes
       .map((sug) => {
+        const sugComPromo =
+          typeof obterProdutoComPromocao === "function"
+            ? obterProdutoComPromocao(sug)
+            : { ...sug, precoFinal: sug.preco };
+
         const sugCategoria =
           (typeof categoriasLabel !== "undefined" && categoriasLabel[sug.categoria]) ||
           sug.categoria;
 
         const sugPreco =
           typeof formatarPreco === "function"
-            ? formatarPreco(sug.preco)
-            : `R$ ${sug.preco.toFixed(2).replace(".", ",")}`;
+            ? formatarPreco(sugComPromo.precoFinal)
+            : `R$ ${sugComPromo.precoFinal.toFixed(2).replace(".", ",")}`;
 
         const sugImagem = sug.imagemUrl || `assets/cardapio/${sug.imagem}`;
 
