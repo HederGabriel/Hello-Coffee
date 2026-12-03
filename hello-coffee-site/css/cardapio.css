@@ -55,24 +55,6 @@
   display: block;
 }
 
-.btn-cafe {
-  display: inline-block;
-  background-color: var(--espresso);
-  color: var(--cream);
-  text-decoration: none;
-  padding: 14px 25px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: 500;
-  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
-}
-
-.btn-cafe:hover,
-.btn-cafe:focus-visible {
-  background-color: var(--olive);
-  color: var(--white);
-}
-
 /* ================= SEÇÃO CARDÁPIO ================= */
 .secao-cardapio {
   padding-top: 60px;
@@ -386,11 +368,6 @@
   .banner-imagem img {
     height: 230px;
     border-radius: 110px 110px 12px 12px;
-  }
-
-  .btn-cafe {
-    width: 100%;
-    text-align: center;
   }
 
   .titulo-secao h2 {
