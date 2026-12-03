@@ -279,7 +279,7 @@ const itensEspeciais = [
     slug: "combo-manha-especial",
     categoria: "combos",
     descricao: "Cappuccino cremoso com croissant de manteiga artesanal, assado na casa todas as manhãs.",
-    preco: 24.90,
+    preco: 31.00,
     imagem: "combo-1.png",
     imagemUrl: "assets/home/combo-1.png",
     sobre:
@@ -296,8 +296,15 @@ const itensEspeciais = [
   slug: item.slug || criarSlug(item.nome)
 }));
 
-/* ================== PROMOÇÕES ATIVAS (VINCULADAS AOS PRODUTOS) ================== */
+/* ================== PROMOÇÕES ATIVAS (VINCULADAS AOS PRODUTOS E COMBOS) ================== */
 const promocoes = [
+  {
+    slug: "combo-manha-especial",
+    badge: "-20%",
+    selo: "ATÉ ÀS 11H · TODOS OS DIAS",
+    descricao: "Cappuccino cremoso com croissant de manteiga artesanal, assado na casa todas as manhãs.",
+    precoPromocional: 24.90
+  },
   {
     slug: "espresso",
     badge: "-20%",
@@ -458,10 +465,20 @@ let categoriaAtual = "todos";
 function mostrarPromocoes() {
   if (!listaPromocoes) return;
 
+  const listaProdutosBase =
+    typeof produtos !== "undefined" && Array.isArray(produtos) ? produtos : [];
+  const listaEspeciais =
+    typeof itensEspeciais !== "undefined" && Array.isArray(itensEspeciais)
+      ? itensEspeciais
+      : [];
+
+  const catalogoCompleto = [...listaProdutosBase, ...listaEspeciais];
+
   const itensEmPromocao = promocoes
     .map((promo) => {
-      const produtoBase = produtos.find((p) => p.slug === promo.slug);
+      const produtoBase = catalogoCompleto.find((p) => p.slug === promo.slug);
       if (!produtoBase) return null;
+
       return {
         ...produtoBase,
         promocao: promo,
@@ -474,14 +491,17 @@ function mostrarPromocoes() {
     .map((item) => {
       const urlProduto = `produto.html?item=${encodeURIComponent(item.slug)}&origem=promocoes`;
       const imagemSrc = item.imagemUrl || `assets/cardapio/${item.imagem}`;
-      const seloTexto = item.promocao.selo || categoriasLabel[item.categoria] || item.categoria;
+      const seloTexto =
+        item.promocao.selo || categoriasLabel[item.categoria] || item.categoria;
       const descricaoTexto = item.promocao.descricao || item.descricao;
+      const isFullbleed = Boolean(item.imagemUrl) || item.slug === "combo-manha-especial";
+      const fotoClass = isFullbleed ? "offer-photo is-fullbleed" : "offer-photo";
 
       return `
         <div class="col-md-6 col-lg-4">
           <a href="${urlProduto}" class="offer-card-link">
             <article class="offer-card">
-              <div class="offer-photo">
+              <div class="${fotoClass}">
                 <span class="discount-tag">${item.promocao.badge}</span>
                 <img src="${imagemSrc}" alt="${item.nome}">
               </div>
