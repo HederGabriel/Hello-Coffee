@@ -152,7 +152,7 @@
   margin: var(--space-050) var(--space-0) var(--space-200);
 }
 
-.pagina-produto .produto-sobre-texto > p {
+.pagina-produto .produto-sobre-texto>p {
   color: var(--muted);
   font-size: 0.95rem;
   line-height: 1.75;
