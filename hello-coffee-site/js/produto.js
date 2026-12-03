@@ -1,0 +1,121 @@
+/* ================== PÁGINA DINÂMICA DE PRODUTO ================== */
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof produtos === "undefined" || !Array.isArray(produtos) || !produtos.length) {
+    return;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const itemParam = params.get("item");
+
+  const produto =
+    produtos.find(
+      (p) =>
+        p.slug === itemParam ||
+        (typeof criarSlug === "function" && criarSlug(p.nome) === itemParam)
+    ) || produtos[0];
+
+  const categoriaTexto =
+    (typeof categoriasLabel !== "undefined" && categoriasLabel[produto.categoria]) ||
+    produto.categoria;
+
+  const ingredientes =
+    Array.isArray(produto.ingredientes) && produto.ingredientes.length
+      ? produto.ingredientes
+      : ["Ingredientes selecionados da casa"];
+
+  const sobreTexto =
+    produto.sobre ||
+    `${produto.nome} preparado com cuidado pela Hello Coffee! para acompanhar o seu dia.`;
+
+  const preparoTexto =
+    produto.preparo ||
+    `Preparado na hora seguindo o padrão artesanal da Hello Coffee!.`;
+
+  // Atualiza título da aba
+  document.title = `${produto.nome} - Hello Coffee!`;
+
+  // Atualiza breadcrumb
+  const elBreadcrumbAtual = document.querySelector(".produto-breadcrumb span:last-child");
+  if (elBreadcrumbAtual) elBreadcrumbAtual.textContent = produto.nome;
+
+  // Atualiza destaque principal
+  const elCategoria = document.getElementById("produtoCategoria");
+  const elNome = document.getElementById("produtoNome");
+  const elDescricao = document.getElementById("produtoDescricao");
+  const elPreco = document.getElementById("produtoPreco");
+  const elImagem = document.getElementById("produtoImagem");
+
+  if (elCategoria) elCategoria.textContent = categoriaTexto;
+  if (elNome) elNome.textContent = produto.nome;
+  if (elDescricao) elDescricao.textContent = produto.descricao;
+  if (elPreco) {
+    elPreco.textContent =
+      typeof formatarPreco === "function"
+        ? formatarPreco(produto.preco)
+        : `R$ ${produto.preco.toFixed(2).replace(".", ",")}`;
+  }
+
+  if (elImagem) {
+    elImagem.src = `assets/cardapio/${produto.imagem}`;
+    elImagem.alt = `${produto.nome} da Hello Coffee!`;
+  }
+
+  // Atualiza "Sobre o produto", "Ingredientes" e "Modo de preparo"
+  const elSobre =
+    document.getElementById("produtoSobre") ||
+    document.querySelector(".produto-sobre-texto > p");
+  const elIngredientes = document.getElementById("produtoIngredientes");
+  const elPreparo = document.getElementById("produtoPreparo");
+
+  if (elSobre) elSobre.textContent = sobreTexto;
+  if (elPreparo) elPreparo.textContent = preparoTexto;
+
+  if (elIngredientes) {
+    elIngredientes.innerHTML = ingredientes
+      .map((ingrediente) => `<li>${ingrediente}</li>`)
+      .join("");
+  }
+
+  // Atualiza seção "Outros produtos" (prioriza itens da mesma categoria e completa até 3)
+  const outrosContainer = document.querySelector(".produto-outros .row");
+  if (outrosContainer) {
+    const mesmaCategoria = produtos.filter(
+      (p) => p.slug !== produto.slug && p.categoria === produto.categoria
+    );
+    const outrasCategorias = produtos.filter(
+      (p) => p.slug !== produto.slug && p.categoria !== produto.categoria
+    );
+
+    const sugestoes = [...mesmaCategoria, ...outrasCategorias].slice(0, 3);
+
+    outrosContainer.innerHTML = sugestoes
+      .map((sug) => {
+        const sugCategoria =
+          (typeof categoriasLabel !== "undefined" && categoriasLabel[sug.categoria]) ||
+          sug.categoria;
+        const sugPreco =
+          typeof formatarPreco === "function"
+            ? formatarPreco(sug.preco)
+            : `R$ ${sug.preco.toFixed(2).replace(".", ",")}`;
+
+        return `
+          <div class="col-12 col-sm-6 col-lg-4">
+            <a href="produto.html?item=${encodeURIComponent(sug.slug)}" class="outro-card">
+              <div class="outro-foto">
+                <img
+                  src="assets/cardapio/${sug.imagem}"
+                  alt="${sug.nome}"
+                >
+              </div>
+              <div class="outro-info">
+                <span>${sugCategoria}</span>
+                <h3>${sug.nome}</h3>
+                <strong>${sugPreco}</strong>
+              </div>
+            </a>
+          </div>
+        `;
+      })
+      .join("");
+  }
+});

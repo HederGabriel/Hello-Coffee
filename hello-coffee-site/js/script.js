@@ -32,129 +32,6 @@ const slides = [
   }
 ];
 
-/* ================== LISTA DE PRODUTOS DO CARDÁPIO ================== */
-const produtos = [
-  {
-    nome: "Ice Caramelo",
-    categoria: "gelados",
-    descricao: "Café gelado com leite e calda de caramelo.",
-    preco: 16.00,
-    imagem: "caramelo.jpeg"
-  },
-  {
-    nome: "Ice Matcha Latte",
-    categoria: "gelados",
-    descricao: "Matcha combinado com leite gelado.",
-    preco: 18.00,
-    imagem: "matcha.jpeg"
-  },
-  {
-    nome: "Strawberry Juice",
-    categoria: "gelados",
-    descricao: "Suco refrescante de morango.",
-    preco: 12.00,
-    imagem: "morango.jpeg"
-  },
-  {
-    nome: "Orange Juice",
-    categoria: "gelados",
-    descricao: "Suco natural de laranja.",
-    preco: 10.00,
-    imagem: "laranja.jpeg"
-  },
-  {
-    nome: "Frappe",
-    categoria: "gelados",
-    descricao: "Bebida cremosa batida com gelo.",
-    preco: 18.00,
-    imagem: "chocolate.jpeg"
-  },
-  {
-    nome: "Espresso",
-    categoria: "quentes",
-    descricao: "Café concentrado, intenso e aromático.",
-    preco: 7.00,
-    imagem: "espresso.jpeg"
-  },
-  {
-    nome: "Americano",
-    categoria: "quentes",
-    descricao: "Espresso suavizado com água quente.",
-    preco: 9.00,
-    imagem: "hot americano.jpeg"
-  },
-  {
-    nome: "Cappuccino",
-    categoria: "quentes",
-    descricao: "Café com leite vaporizado e espuma cremosa.",
-    preco: 14.00,
-    imagem: "cappucino.jpeg"
-  },
-  {
-    nome: "Latte",
-    categoria: "quentes",
-    descricao: "Espresso com leite vaporizado.",
-    preco: 14.00,
-    imagem: "latte.jpeg"
-  },
-  {
-    nome: "Hot Chocolate",
-    categoria: "quentes",
-    descricao: "Chocolate quente e cremoso.",
-    preco: 15.00,
-    imagem: "Hot chocolate.jpeg"
-  },
-  {
-    nome: "Chá",
-    categoria: "quentes",
-    descricao: "Uma bebida leve e aconchegante.",
-    preco: 8.00,
-    imagem: "cha.jpeg"
-  },
-  {
-    nome: "Croissant",
-    categoria: "doces",
-    descricao: "Massa folhada dourada e amanteigada.",
-    preco: 12.00,
-    imagem: "croissants.jpeg"
-  },
-  {
-    nome: "Torta Doce",
-    categoria: "doces",
-    descricao: "Deliciosa fatia de torta. Consulte os sabores.",
-    preco: 16.00,
-    imagem: "torta.jpeg"
-  },
-  {
-    nome: "Bolo do Dia",
-    categoria: "doces",
-    descricao: "Bolo caseiro com sabor especial do dia.",
-    preco: 12.00,
-    imagem: "bolo de chocolate.jpeg"
-  },
-  {
-    nome: "Pão de Queijo",
-    categoria: "salgados",
-    descricao: "Pão de queijo quentinho e macio.",
-    preco: 8.00,
-    imagem: "Pão de queijo.jpeg"
-  },
-  {
-    nome: "Empada",
-    categoria: "salgados",
-    descricao: "Massa assada com recheio saboroso.",
-    preco: 9.00,
-    imagem: "empadas.jpeg"
-  },
-  {
-    nome: "Enroladinho",
-    categoria: "salgados",
-    descricao: "Salgado assado, macio e saboroso.",
-    preco: 9.00,
-    imagem: "enroladinho.jpeg"
-  }
-];
-
 /* ================== UTILITÁRIOS ================== */
 function formatarPreco(preco) {
   return preco.toLocaleString("pt-BR", {
@@ -169,6 +46,230 @@ function normalizeText(text) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
 }
+
+function criarSlug(texto) {
+  return normalizeText(texto)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+const categoriasLabel = {
+  gelados: "Bebidas geladas",
+  quentes: "Bebidas quentes",
+  doces: "Doces",
+  salgados: "Salgados"
+};
+
+/* ================== LISTA DE PRODUTOS DO CARDÁPIO ================== */
+const produtos = [
+  {
+    nome: "Ice Caramelo",
+    categoria: "gelados",
+    descricao: "Café gelado com leite e calda de caramelo.",
+    preco: 16.00,
+    imagem: "caramelo.jpeg",
+    sobre:
+      "O Ice Caramelo une a intensidade do café à suavidade do leite, finalizado com o sabor marcante e adocicado do caramelo. Servido gelado, é uma opção equilibrada para quem gosta de bebidas à base de café com um toque doce.",
+    ingredientes: ["Espresso", "Leite", "Calda de caramelo", "Gelo"],
+    preparo:
+      "Preparado com café espresso, leite gelado, gelo e calda de caramelo, criando uma bebida cremosa e refrescante."
+  },
+  {
+    nome: "Ice Matcha Latte",
+    categoria: "gelados",
+    descricao: "Matcha combinado com leite gelado.",
+    preco: 18.00,
+    imagem: "matcha.jpeg",
+    sobre:
+      "O Ice Matcha Latte traz notas vegetais suaves e equilibradas do chá verde matcha harmonizadas com a cremosidade do leite gelado. Uma bebida refrescante, leve e cheia de personalidade.",
+    ingredientes: ["Matcha", "Água filtrada", "Leite gelado", "Gelo"],
+    preparo:
+      "O matcha é peneirado, dissolvido e batido até formar espuma leve, sendo servido sobre leite gelado e cubos de gelo."
+  },
+  {
+    nome: "Strawberry Juice",
+    categoria: "gelados",
+    descricao: "Suco refrescante de morango.",
+    preco: 12.00,
+    imagem: "morango.jpeg",
+    sobre:
+      "Natural, vibrante e refrescante, o Strawberry Juice preserva o frescor e a acidez equilibrada dos morangos selecionados, perfeito para acompanhar qualquer momento do dia.",
+    ingredientes: ["Morangos selecionados", "Água gelada", "Gelo"],
+    preparo:
+      "Batido na hora com morangos frescos e água gelada, servido imediatamente com gelo para manter todo o frescor."
+  },
+  {
+    nome: "Orange Juice",
+    categoria: "gelados",
+    descricao: "Suco natural de laranja.",
+    preco: 10.00,
+    imagem: "laranja.jpeg",
+    sobre:
+      "Clássico e revitalizante, o Orange Juice é espremido na hora com laranjas doces e suculentas, entregando sabor cítrico natural sem adição de conservantes.",
+    ingredientes: ["Laranjas frescas", "Gelo (opcional)"],
+    preparo:
+      "Laranjas selecionadas são espremidas no momento do pedido e servidas frescas na temperatura ideal."
+  },
+  {
+    nome: "Frappe",
+    categoria: "gelados",
+    descricao: "Bebida cremosa batida com gelo.",
+    preco: 18.00,
+    imagem: "chocolate.jpeg",
+    sobre:
+      "Encorpado, gelado e aveludado, o Frappe combina o sabor intenso do chocolate e do café em uma textura cremosa irresistível para dias quentes ou pausas doces.",
+    ingredientes: ["Espresso", "Leite", "Calda de chocolate", "Gelo"],
+    preparo:
+      "Todos os ingredientes são batidos juntos com gelo até atingir textura cremosa e homogênea, finalizado com calda."
+  },
+  {
+    nome: "Espresso",
+    categoria: "quentes",
+    descricao: "Café concentrado, intenso e aromático.",
+    preco: 7.00,
+    imagem: "espresso.jpeg",
+    sobre:
+      "A essência da Hello Coffee! em sua forma mais pura. Extraído sob pressão ideal para revelar crema dourada, corpo aveludado e notas marcantes dos nossos grãos especiais.",
+    ingredientes: ["Grãos de café especial 100% Arábica", "Água filtrada"],
+    preparo:
+      "Moído na hora e extraído em máquina de espresso com controle preciso de temperatura, tempo e pressão."
+  },
+  {
+    nome: "Americano",
+    categoria: "quentes",
+    descricao: "Espresso suavizado com água quente.",
+    preco: 9.00,
+    imagem: "hot americano.jpeg",
+    sobre:
+      "Para quem aprecia uma xícara mais longa sem abrir mão da complexidade aromática do espresso. Suave, limpo e reconfortante do primeiro ao último gole.",
+    ingredientes: ["Espresso duplo", "Água quente filtrada"],
+    preparo:
+      "Preparamos uma extração fresca de espresso e adicionamos água quente na proporção ideal para preservar a crema."
+  },
+  {
+    nome: "Cappuccino",
+    categoria: "quentes",
+    descricao: "Café com leite vaporizado e espuma cremosa.",
+    preco: 14.00,
+    imagem: "cappucino.jpeg",
+    sobre:
+      "Equilíbrio perfeito entre a intensidade do espresso, a doçura natural do leite vaporizado e uma camada generosa de microespuma aveludada.",
+    ingredientes: ["Espresso", "Leite integral", "Toque de cacau em pó (opcional)"],
+    preparo:
+      "O leite é vaporizado até atingir textura sedosa e vertido sobre o espresso recém-extraído."
+  },
+  {
+    nome: "Latte",
+    categoria: "quentes",
+    descricao: "Espresso com leite vaporizado.",
+    preco: 14.00,
+    imagem: "latte.jpeg",
+    sobre:
+      "Suave e reconfortante, o Latte destaca a cremosidade do leite vaporizado com uma base delicada de espresso, ideal para começar a manhã com calma.",
+    ingredientes: ["Espresso", "Leite vaporizado"],
+    preparo:
+      "Extraímos o espresso na xícara e finalizamos com leite vaporizado cremoso e fina camada de espuma."
+  },
+  {
+    nome: "Hot Chocolate",
+    categoria: "quentes",
+    descricao: "Chocolate quente e cremoso.",
+    preco: 15.00,
+    imagem: "Hot chocolate.jpeg",
+    sobre:
+      "Feito para abraçar nos dias mais frescos, nosso Hot Chocolate tem textura densa, brilho intenso e equilíbrio entre o dulçor e o sabor profundo do cacau.",
+    ingredientes: ["Chocolate meio amargo", "Cacau em pó", "Leite vaporizado"],
+    preparo:
+      "O chocolate é derretido e incorporado ao leite vaporizado até atingir cremosidade encorpada."
+  },
+  {
+    nome: "Chá",
+    categoria: "quentes",
+    descricao: "Uma bebida leve e aconchegante.",
+    preco: 8.00,
+    imagem: "cha.jpeg",
+    sobre:
+      "Uma pausa aromática e delicada. Nossas infusões são selecionadas para oferecer aroma envolvente, sabor limpo e sensação de bem-estar.",
+    ingredientes: ["Blends selecionados de ervas ou folhas", "Água filtrada"],
+    preparo:
+      "Infusionado na temperatura e no tempo exatos de cada erva para extrair aroma e sabor sem amargor."
+  },
+  {
+    nome: "Croissant",
+    categoria: "doces",
+    descricao: "Massa folhada dourada e amanteigada.",
+    preco: 12.00,
+    imagem: "croissants.jpeg",
+    sobre:
+      "Casquinha crocante e dourada por fora, camadas leves e alveoladas por dentro. Nosso croissant artesanal é assado diariamente na casa para acompanhar seu café.",
+    ingredientes: ["Farinha de trigo", "Manteiga extra", "Leite", "Fermento natural", "Açúcar", "Sal"],
+    preparo:
+      "Massa laminada artesanalmente com manteiga, fermentada lentamente e assada até dourar."
+  },
+  {
+    nome: "Torta Doce",
+    categoria: "doces",
+    descricao: "Deliciosa fatia de torta. Consulte os sabores.",
+    preco: 16.00,
+    imagem: "torta.jpeg",
+    sobre:
+      "Fatias generosas preparadas com bases crocantes e recheios cremosos que variam conforme a seleção fresca da nossa vitrine do dia.",
+    ingredientes: ["Base amanteigada", "Recheio cremoso do dia", "Cobertura artesanal"],
+    preparo:
+      "Produzida artesanalmente em pequenas fornadas e servida fresca diretamente da nossa vitrine."
+  },
+  {
+    nome: "Bolo do Dia",
+    categoria: "doces",
+    descricao: "Bolo caseiro com sabor especial do dia.",
+    preco: 12.00,
+    imagem: "bolo de chocolate.jpeg",
+    sobre:
+      "Massa fofinha, úmida e cheia de afeto, com receita caseira que muda ao longo da semana para surpreender quem passa por aqui.",
+    ingredientes: ["Farinha de trigo", "Ovos", "Manteiga", "Açúcar", "Ingrediente especial do dia"],
+    preparo:
+      "Assado todas as manhãs em nossa cozinha e servido em fatias macias na temperatura ambiente ou levemente aquecido."
+  },
+  {
+    nome: "Pão de Queijo",
+    categoria: "salgados",
+    descricao: "Pão de queijo quentinho e macio.",
+    preco: 8.00,
+    imagem: "Pão de queijo.jpeg",
+    sobre:
+      "Receita mineira clássica com casquinha levemente crocante e interior elástico, macio e rico em queijo curado. O par perfeito para um espresso.",
+    ingredientes: ["Polvilho doce e azedo", "Queijo meia cura", "Leite", "Ovos", "Óleo", "Sal"],
+    preparo:
+      "Assado em fornadas contínuas ao longo do dia para chegar sempre quentinho e dourado à sua mesa."
+  },
+  {
+    nome: "Empada",
+    categoria: "salgados",
+    descricao: "Massa assada com recheio saboroso.",
+    preco: 9.00,
+    imagem: "empadas.jpeg",
+    sobre:
+      "Massa podre delicada que derrete na boca, recheada generosamente com temperos caseiros equilibrados para um lanche rápido e saboroso.",
+    ingredientes: ["Farinha de trigo", "Manteiga", "Ovos", "Recheio temperado da casa"],
+    preparo:
+      "Modelada artesanalmente, pincelada com gema e assada até ficar dourada e aromática."
+  },
+  {
+    nome: "Enroladinho",
+    categoria: "salgados",
+    descricao: "Salgado assado, macio e saboroso.",
+    preco: 9.00,
+    imagem: "enroladinho.jpeg",
+    sobre:
+      "Massa leve, macia e dourada envolvendo um recheio suculento e bem temperado. Prático e reconfortante para qualquer hora do dia.",
+    ingredientes: ["Farinha de trigo", "Leite", "Manteiga", "Fermento biológico", "Recheio especial"],
+    preparo:
+      "Enrolado manualmente após a fermentação da massa e assado no forno até ficar macio por dentro e dourado por fora."
+  }
+].map((produto) => ({
+  ...produto,
+  slug: produto.slug || criarSlug(produto.nome)
+}));
 
 /* ================== SLIDER DO HERO (HOME) ================== */
 const hero = {
@@ -310,9 +411,11 @@ function mostrarProdutos() {
   listaProdutos.innerHTML = "";
 
   produtosFiltrados.forEach((produto) => {
+    const urlProduto = `produto.html?item=${encodeURIComponent(produto.slug)}`;
+
     listaProdutos.innerHTML += `
       <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-        <div class="card-produto">
+        <a href="${urlProduto}" class="card-produto d-block text-decoration-none text-reset h-100">
           <div class="foto-produto">
             <img
               src="assets/cardapio/${produto.imagem}"
@@ -325,12 +428,12 @@ function mostrarProdutos() {
             </div>
           </div>
           <div class="info-produto">
-            <small>${produto.categoria}</small>
+            <small>${categoriasLabel[produto.categoria] || produto.categoria}</small>
             <h3>${produto.nome}</h3>
             <p>${produto.descricao}</p>
             <span class="preco">${formatarPreco(produto.preco)}</span>
           </div>
-        </div>
+        </a>
       </div>
     `;
   });
@@ -362,13 +465,6 @@ const searchModal = document.querySelector("#searchModal");
 const searchInput = document.querySelector("#menuSearchInput");
 const searchResults = document.querySelector("#searchResults");
 const closeSearchBtn = document.querySelector("#closeSearchBtn");
-
-const categoriasLabel = {
-  gelados: "Bebidas geladas",
-  quentes: "Bebidas quentes",
-  doces: "Doces",
-  salgados: "Salgados"
-};
 
 function renderSearchResults(query = "") {
   if (!searchResults || !searchInput) return;
@@ -407,18 +503,14 @@ function renderSearchResults(query = "") {
     return;
   }
 
-  const naPaginaCardapio = Boolean(listaProdutos);
-
   searchResults.innerHTML = `
     <div class="search-section-label">Resultados (${matches.length})</div>
     <div class="d-flex flex-column gap-1">
       ${matches.map((item) => {
-        const destino = naPaginaCardapio
-          ? "#cardapio"
-          : `cardapio.html?busca=${encodeURIComponent(item.nome)}#cardapio`;
+        const destino = `produto.html?item=${encodeURIComponent(item.slug)}`;
 
         return `
-          <a class="search-item" href="${destino}" data-select-product="${item.nome}">
+          <a class="search-item" href="${destino}">
             <img src="assets/cardapio/${item.imagem}" alt="${item.nome}" onerror="this.style.display='none';">
             <div class="search-item-info">
               <strong>${item.nome}</strong>
@@ -430,18 +522,6 @@ function renderSearchResults(query = "") {
       }).join("")}
     </div>
   `;
-
-  if (naPaginaCardapio) {
-    searchResults.querySelectorAll("[data-select-product]").forEach((link) => {
-      link.addEventListener("click", () => {
-        if (pesquisa) {
-          pesquisa.value = link.dataset.selectProduct;
-          mostrarProdutos();
-        }
-        closeSearch();
-      });
-    });
-  }
 }
 
 function openSearch() {
