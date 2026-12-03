@@ -1513,33 +1513,3 @@ a {
     grid-column: auto;
   }
 }
-
-.produto-link {
-    display: block;
-    height: 100%;
-    color: inherit;
-    text-decoration: none;
-}
-
-.produto-link:hover {
-    color: inherit;
-}
-
-.produto-link .card-produto {
-    cursor: pointer;
-    transition: transform 0.3s ease;
-}
-
-.produto-link:hover .card-produto {
-    transform: translateY(-5px);
-}
-
-.ver-detalhes {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 12px;
-    color: var(--verde);
-    font-size: 13px;
-    font-weight: 600;
-}
