@@ -157,6 +157,25 @@
       </div>
     </div>
   </footer>
+
+    <div class="search-modal" id="searchModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="searchModalTitle">
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-panel">
+      <div class="search-header">
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+        <label id="searchModalTitle" class="visually-hidden" for="menuSearchInput">Buscar no cardápio</label>
+        <input type="search" id="menuSearchInput" placeholder="Buscar cafés, doces, salgados ou notas..."
+          autocomplete="off">
+        <button type="button" class="search-close" id="closeSearchBtn" aria-label="Fechar busca">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="search-body" id="searchResults"></div>
+    </div>
+  </div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
 </body>
 </html>
