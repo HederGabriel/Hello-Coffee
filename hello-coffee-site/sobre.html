@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça a Hello Coffee! e encontre nossa loja em Pinheiros, São Paulo.">
+  <title>Sobre nós - Hello Coffee!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400..500,0..1,0" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <link rel="icon" type="image/svg+xml" href="assets/Favicon.svg">
+</head>
+<body>
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg container-xl py-3" aria-label="Navegação principal">
+      <a class="navbar-brand" href="index.html" aria-label="Hello Coffee, início">
+        <img src="assets/Icone - Hello Coffee!.svg" alt="Hello Coffee!" class="brand-logo">
+      </a>
+
+      <!-- Mobile: Search fora à esquerda do botão Menu -->
+      <div class="d-flex d-lg-none align-items-center gap-2 ms-auto">
+        <button class="round-action" type="button" aria-label="Pesquisar">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menu">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="cardapio.html">Cardápio</a></li>
+          <li class="nav-item"><a class="nav-link" href="novidades.html">Novidades</a></li>
+          <li class="nav-item"><a class="nav-link" href="promocoes.html">Promoções</a></li>
+          <li class="nav-item"><a class="nav-link active" href="sobre.html">Sobre</a></li>
+        </ul>
+
+        <!-- Mobile (dentro do menu aberto): apenas Localização -->
+        <div class="nav-actions d-flex d-lg-none">
+          <a class="round-action" href="sobre.html#localizacao" aria-label="Nossa localização">
+            <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+          </a>
+        </div>
+
+        <!-- Desktop: Search e Localização juntos na direita -->
+        <div class="nav-actions d-none d-lg-flex gap-2">
+          <button class="round-action" type="button" aria-label="Pesquisar">
+            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          </button>
+          <a class="round-action" href="sobre.html#localizacao" aria-label="Nossa localização">
+            <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+<main>
+
+  <section class="about-hero container-xl">
+    <div class="about-hero-copy">
+      <span class="eyebrow-pill"><i></i> UM OLHAR SOBRE A HELLO COFFEE!</span>
+      <h1>Mais que café,<br><em>um lugar para estar.</em></h1>
+      <p>A Hello Coffee! nasceu da vontade de transformar pequenas pausas em momentos especiais. Aqui, cada xícara é preparada com carinho, valorizando o sabor, o cuidado e a experiência de receber bem.</p>
+    </div>
+    <div class="about-hero-photo"><img src="assets/home/hero-2.png" alt="Ambiente acolhedor da Hello Coffee!"></div>
+  </section>
+
+  <section class="about-values container-xl">
+    <div class="section-heading"><span class="subtitulo">NOSSA ESSÊNCIA</span><h2>O que faz parte de cada xícara</h2></div>
+    <div class="row g-4">
+      <div class="col-md-4"><article class="value-card"><span class="material-symbols-outlined">coffee</span><h3>Paixão por café</h3><p>Selecionamos sabores e preparos para valorizar cada detalhe da experiência.</p></article></div>
+      <div class="col-md-4"><article class="value-card"><span class="material-symbols-outlined">favorite</span><h3>Cuidado em cada detalhe</h3><p>Do atendimento ao preparo, queremos que você se sinta bem-vindo.</p></article></div>
+      <div class="col-md-4"><article class="value-card"><span class="material-symbols-outlined">groups</span><h3>Feita para compartilhar</h3><p>Um espaço para encontrar pessoas, conversar, trabalhar ou simplesmente relaxar.</p></article></div>
+    </div>
+  </section>
+
+  <section class="location-section container-xl" id="localizacao">
+    <div class="location-copy">
+      <span class="subtitulo">VENHA NOS VISITAR</span>
+      <h2>Um cantinho especial<br>em Pinheiros.</h2>
+      <p>Estamos em uma das regiões mais charmosas de São Paulo, prontos para receber você para um café, uma conversa e uma pausa na rotina.</p>
+      <div class="location-detail"><span class="material-symbols-outlined">location_on</span><div><strong>Rua dos Pinheiros, 812</strong><span>Pinheiros · São Paulo – SP</span></div></div>
+      <div class="location-detail"><span class="material-symbols-outlined">schedule</span><div><strong>Horário de funcionamento</strong><span>Segunda a sábado, das 7h às 20h<br>Domingo, das 8h às 18h</span></div></div>
+      <a class="btn-coffee" href="https://www.google.com/maps/search/?api=1&query=Rua+dos+Pinheiros%2C+812%2C+Pinheiros%2C+S%C3%A3o+Paulo" target="_blank" rel="noopener">Como chegar <span class="material-symbols-outlined">north_east</span></a>
+    </div>
+    <div class="map-frame">
+      <iframe title="Mapa da região de Pinheiros, São Paulo" src="https://www.google.com/maps?q=Rua%20dos%20Pinheiros%2C%20812%2C%20Pinheiros%2C%20S%C3%A3o%20Paulo&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer" id="contato">
+    <div class="container-xl footer-main">
+      <div class="footer-brand" id="sobre">
+        <img src="assets/Logo - Hello Coffee!.svg" alt="Hello Coffee!" class="footer-logo">
+        <p>Café especial, feito com<br>cuidado do grão à xícara.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram">
+            <span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+          </a>
+          <a href="#" aria-label="TikTok">
+            <span class="material-symbols-outlined" aria-hidden="true">music_note</span>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <span class="material-symbols-outlined" aria-hidden="true">thumb_up</span>
+          </a>
+          <a href="#" aria-label="WhatsApp">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+          </a>
+          <a href="#" aria-label="Pinterest">
+            <span class="material-symbols-outlined" aria-hidden="true">push_pin</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>NAVEGAÇÃO</h4>
+        <a href="cardapio.html">Cardápio</a>
+        <a href="promocoes.html">Promoções</a>
+        <a href="novidades.html">Novidades</a>
+        <a href="novidades.html">Notícias</a>
+        <a href="sobre.html">Sobre</a>
+      </div>
+      <div class="footer-column">
+        <h4>ATENDIMENTO</h4>
+        <a href="#contato">Contato</a>
+        <a href="#contato">Nossas lojas</a>
+        <a href="#contato">Trabalhe conosco</a>
+        <a href="#contato">Para empresas</a>
+        <a href="#contato">Perguntas frequentes</a>
+      </div>
+      <div class="footer-column contact-column">
+        <h4>FALE COM A GENTE</h4>
+        <p>
+          <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+          <span>R. dos Pinheiros, 812<br>São Paulo · SP</span>
+        </p>
+        <p>
+          <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+          <span>Seg a Sáb, 7h às 20h<br>Dom, 8h às 18h</span>
+        </p>
+        <p>
+          <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+          <span>ola@hellocoffee.com.br</span>
+        </p>
+      </div>
+    </div>
+    <div class="container-xl footer-bottom">
+      <span>© 2025 Hello Coffee! Todos os direitos reservados.</span>
+      <div>
+        <a href="#">Política de privacidade</a><a href="#">Termos de uso</a><a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

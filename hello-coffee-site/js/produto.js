@@ -1,3 +1,4 @@
+
 /* ================== PÁGINA DINÂMICA DE PRODUTO ================== */
 document.addEventListener("DOMContentLoaded", () => {
   const listaProdutosBase =
@@ -12,6 +13,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const params = new URLSearchParams(window.location.search);
   const itemParam = params.get("item");
+  const origem = params.get("origem");
+
+  // Define para onde a pessoa deve voltar
+  const paginaVoltar =
+    origem === "promocoes" ? "promocoes.html" : "cardapio.html";
+
+  const nomeVoltar =
+    origem === "promocoes" ? "Voltar às promoções" : "Voltar ao cardápio";
 
   const produto =
     catalogoCompleto.find(
@@ -46,6 +55,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const elBreadcrumbAtual = document.querySelector(".produto-breadcrumb span:last-child");
   if (elBreadcrumbAtual) elBreadcrumbAtual.textContent = produto.nome;
 
+  // Atualiza o link do breadcrumb conforme a origem
+  const linkBreadcrumb = document.querySelector(".produto-breadcrumb a");
+
+  if (linkBreadcrumb) {
+    linkBreadcrumb.href = paginaVoltar;
+    linkBreadcrumb.textContent =
+      origem === "promocoes" ? "Promoções" : "Cardápio";
+  }
+
+  // Atualiza o botão de voltar conforme a origem
+  const botaoVoltar = document.querySelector(".btn-produto");
+
+  if (botaoVoltar) {
+    botaoVoltar.href = paginaVoltar;
+    botaoVoltar.innerHTML = `
+      ${nomeVoltar}
+      <span class="material-symbols-outlined">arrow_forward</span>
+    `;
+  }
+
   // Atualiza destaque principal
   const elCategoria = document.getElementById("produtoCategoria");
   const elNome = document.getElementById("produtoNome");
@@ -56,12 +85,23 @@ document.addEventListener("DOMContentLoaded", () => {
   if (elCategoria) elCategoria.textContent = categoriaTexto;
   if (elNome) elNome.textContent = produto.nome;
   if (elDescricao) elDescricao.textContent = produto.descricao;
-  if (elPreco) {
-    elPreco.textContent =
-      typeof formatarPreco === "function"
-        ? formatarPreco(produto.preco)
-        : `R$ ${produto.preco.toFixed(2).replace(".", ",")}`;
-  }
+ if (elPreco) {
+  const precosPromocionais = {
+    "espresso": 5,
+    "strawberry-juice": 10,
+    "ice-caramelo": 14
+  };
+
+  const precoExibido =
+    origem === "promocoes" && precosPromocionais[produto.slug] !== undefined
+      ? precosPromocionais[produto.slug]
+      : produto.preco;
+
+  elPreco.textContent =
+    typeof formatarPreco === "function"
+      ? formatarPreco(precoExibido)
+      : `R$ ${precoExibido.toFixed(2).replace(".", ",")}`;
+}
 
   if (elImagem) {
     elImagem.src = caminhoImagem;
@@ -84,12 +124,14 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  // Atualiza seção "Outros produtos" usando o cardápio base (exclui o produto atual se estiver nele)
+  // Atualiza seção "Outros produtos" usando o cardápio base
   const outrosContainer = document.querySelector(".produto-outros .row");
+
   if (outrosContainer && listaProdutosBase.length) {
     const mesmaCategoria = listaProdutosBase.filter(
       (p) => p.slug !== produto.slug && p.categoria === produto.categoria
     );
+
     const outrasCategorias = listaProdutosBase.filter(
       (p) => p.slug !== produto.slug && p.categoria !== produto.categoria
     );
@@ -101,15 +143,21 @@ document.addEventListener("DOMContentLoaded", () => {
         const sugCategoria =
           (typeof categoriasLabel !== "undefined" && categoriasLabel[sug.categoria]) ||
           sug.categoria;
+
         const sugPreco =
           typeof formatarPreco === "function"
             ? formatarPreco(sug.preco)
             : `R$ ${sug.preco.toFixed(2).replace(".", ",")}`;
+
         const sugImagem = sug.imagemUrl || `assets/cardapio/${sug.imagem}`;
+
+        // Mantém a origem ao navegar para outro produto
+        const origemLink =
+          origem === "promocoes" ? "&origem=promocoes" : "";
 
         return `
           <div class="col-12 col-sm-6 col-lg-4">
-            <a href="produto.html?item=${encodeURIComponent(sug.slug)}" class="outro-card">
+            <a href="produto.html?item=${encodeURIComponent(sug.slug)}${origemLink}" class="outro-card">
               <div class="outro-foto">
                 <img
                   src="${sugImagem}"
