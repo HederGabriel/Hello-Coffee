@@ -296,6 +296,45 @@ const itensEspeciais = [
   slug: item.slug || criarSlug(item.nome)
 }));
 
+/* ================== PROMOÇÕES ATIVAS (VINCULADAS AOS PRODUTOS) ================== */
+const promocoes = [
+  {
+    slug: "espresso",
+    badge: "-20%",
+    selo: "CLÁSSICO DA CASA",
+    descricao: "Um espresso encorpado para acompanhar sua pausa.",
+    precoPromocional: 5.00
+  },
+  {
+    slug: "strawberry-juice",
+    badge: "-15%",
+    selo: "REFRESCÂNCIA",
+    descricao: "Uma opção refrescante e cheia de sabor.",
+    precoPromocional: 10.00
+  },
+  {
+    slug: "ice-caramelo",
+    badge: "-10%",
+    selo: "PAUSA DELICIOSA",
+    descricao: "Uma bebida cremosa com um toque especial de caramelo.",
+    precoPromocional: 14.00
+  }
+];
+
+function obterPromocaoPorSlug(slug) {
+  return promocoes.find((promo) => promo.slug === slug) || null;
+}
+
+function obterProdutoComPromocao(produto) {
+  const promo = obterPromocaoPorSlug(produto.slug);
+  return {
+    ...produto,
+    promocao: promo,
+    emPromocao: Boolean(promo),
+    precoFinal: promo ? promo.precoPromocional : produto.preco
+  };
+}
+
 /* ================== SLIDER DO HERO (HOME) ================== */
 const hero = {
   title: document.querySelector("#heroTitle"),
@@ -407,41 +446,108 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/* ================== CATÁLOGO DO CARDÁPIO ================== */
+/* ================== CATÁLOGO DO CARDÁPIO E PROMOÇÕES ================== */
 const listaProdutos = document.getElementById("lista-produtos");
+const listaPromocoes = document.getElementById("lista-promocoes");
 const pesquisa = document.getElementById("pesquisa");
 const mensagemVazia = document.getElementById("mensagem-vazia");
 const botoesCategoria = document.querySelectorAll(".categoria");
 
 let categoriaAtual = "todos";
 
+function mostrarPromocoes() {
+  if (!listaPromocoes) return;
+
+  const itensEmPromocao = promocoes
+    .map((promo) => {
+      const produtoBase = produtos.find((p) => p.slug === promo.slug);
+      if (!produtoBase) return null;
+      return {
+        ...produtoBase,
+        promocao: promo,
+        precoFinal: promo.precoPromocional
+      };
+    })
+    .filter(Boolean);
+
+  listaPromocoes.innerHTML = itensEmPromocao
+    .map((item) => {
+      const urlProduto = `produto.html?item=${encodeURIComponent(item.slug)}&origem=promocoes`;
+      const imagemSrc = item.imagemUrl || `assets/cardapio/${item.imagem}`;
+      const seloTexto = item.promocao.selo || categoriasLabel[item.categoria] || item.categoria;
+      const descricaoTexto = item.promocao.descricao || item.descricao;
+
+      return `
+        <div class="col-md-6 col-lg-4">
+          <a href="${urlProduto}" class="offer-card-link">
+            <article class="offer-card">
+              <div class="offer-photo">
+                <span class="discount-tag">${item.promocao.badge}</span>
+                <img src="${imagemSrc}" alt="${item.nome}">
+              </div>
+              <div class="offer-info">
+                <small>${seloTexto}</small>
+                <h3>${item.nome}</h3>
+                <p>${descricaoTexto}</p>
+                <div class="offer-prices">
+                  <del>${formatarPreco(item.preco)}</del>
+                  <strong>${formatarPreco(item.precoFinal)}</strong>
+                </div>
+              </div>
+            </article>
+          </a>
+        </div>
+      `;
+    })
+    .join("");
+}
+
 function mostrarProdutos() {
   if (!listaProdutos || !pesquisa || !mensagemVazia) return;
 
   const textoPesquisa = normalizeText(pesquisa.value.trim());
 
-  const produtosFiltrados = produtos.filter((produto) => {
-    const correspondeCategoria =
-      categoriaAtual === "todos" || produto.categoria === categoriaAtual;
+  const produtosFiltrados = produtos
+    .map(obterProdutoComPromocao)
+    .filter((produto) => {
+      const correspondeCategoria =
+        categoriaAtual === "todos" || produto.categoria === categoriaAtual;
 
-    const correspondePesquisa =
-      !textoPesquisa ||
-      normalizeText(`${produto.nome} ${produto.categoria} ${produto.descricao}`).includes(
-        textoPesquisa
-      );
+      const correspondePesquisa =
+        !textoPesquisa ||
+        normalizeText(`${produto.nome} ${produto.categoria} ${produto.descricao}`).includes(
+          textoPesquisa
+        );
 
-    return correspondeCategoria && correspondePesquisa;
-  });
+      return correspondeCategoria && correspondePesquisa;
+    });
 
   listaProdutos.innerHTML = "";
 
   produtosFiltrados.forEach((produto) => {
     const urlProduto = `produto.html?item=${encodeURIComponent(produto.slug)}`;
+    const seloPromoHtml = produto.emPromocao
+      ? `<span class="selo-promo-card">${produto.promocao.badge}</span>`
+      : "";
+
+    const precoHtml = produto.emPromocao
+      ? `
+        <div class="preco-cardapio preco-promocional">
+          <del>${formatarPreco(produto.preco)}</del>
+          <span class="preco">${formatarPreco(produto.precoFinal)}</span>
+        </div>
+      `
+      : `
+        <div class="preco-cardapio">
+          <span class="preco">${formatarPreco(produto.precoFinal)}</span>
+        </div>
+      `;
 
     listaProdutos.innerHTML += `
       <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
         <a href="${urlProduto}" class="card-produto d-block text-decoration-none text-reset h-100">
           <div class="foto-produto">
+            ${seloPromoHtml}
             <img
               src="assets/cardapio/${produto.imagem}"
               alt="${produto.nome}"
@@ -456,7 +562,7 @@ function mostrarProdutos() {
             <small>${categoriasLabel[produto.categoria] || produto.categoria}</small>
             <h3>${produto.nome}</h3>
             <p>${produto.descricao}</p>
-            <span class="preco">${formatarPreco(produto.preco)}</span>
+            ${precoHtml}
           </div>
         </a>
       </div>
@@ -465,6 +571,8 @@ function mostrarProdutos() {
 
   mensagemVazia.style.display = produtosFiltrados.length === 0 ? "block" : "none";
 }
+
+mostrarPromocoes();
 
 if (listaProdutos && pesquisa && mensagemVazia) {
   botoesCategoria.forEach((botao) => {

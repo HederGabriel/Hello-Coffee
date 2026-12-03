@@ -84,6 +84,47 @@
   margin: var(--space-0) var(--space-0) 26px;
 }
 
+.pagina-produto .produto-preco.is-promocao {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pagina-produto .produto-preco-topo {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pagina-produto .produto-preco-original {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.pagina-produto .produto-desconto-tag {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--espresso);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pagina-produto .produto-preco-final {
+  font-family: var(--serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--espresso);
+  line-height: 1.15;
+}
+
 .pagina-produto .btn-produto,
 .pagina-produto .btn-promocoes {
   display: inline-flex;

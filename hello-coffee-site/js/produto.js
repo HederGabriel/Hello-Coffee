@@ -85,23 +85,37 @@ document.addEventListener("DOMContentLoaded", () => {
   if (elCategoria) elCategoria.textContent = categoriaTexto;
   if (elNome) elNome.textContent = produto.nome;
   if (elDescricao) elDescricao.textContent = produto.descricao;
- if (elPreco) {
-  const precosPromocionais = {
-    "espresso": 5,
-    "strawberry-juice": 10,
-    "ice-caramelo": 14
-  };
+  if (elPreco) {
+    const promoAtiva =
+      typeof obterPromocaoPorSlug === "function"
+        ? obterPromocaoPorSlug(produto.slug)
+        : null;
 
-  const precoExibido =
-    origem === "promocoes" && precosPromocionais[produto.slug] !== undefined
-      ? precosPromocionais[produto.slug]
-      : produto.preco;
+    const formatar = (valor) =>
+      typeof formatarPreco === "function"
+        ? formatarPreco(valor)
+        : `R$ ${valor.toFixed(2).replace(".", ",")}`;
 
-  elPreco.textContent =
-    typeof formatarPreco === "function"
-      ? formatarPreco(precoExibido)
-      : `R$ ${precoExibido.toFixed(2).replace(".", ",")}`;
-}
+    if (promoAtiva) {
+      const descontoTexto =
+        promoAtiva.badge ||
+        (produto.preco > 0
+          ? `-${Math.round(((produto.preco - promoAtiva.precoPromocional) / produto.preco) * 100)}%`
+          : "");
+
+      elPreco.classList.add("is-promocao");
+      elPreco.innerHTML = `
+        <span class="produto-preco-topo">
+          <del class="produto-preco-original">${formatar(produto.preco)}</del>
+          ${descontoTexto ? `<span class="produto-desconto-tag">${descontoTexto}</span>` : ""}
+        </span>
+        <strong class="produto-preco-final">${formatar(promoAtiva.precoPromocional)}</strong>
+      `;
+    } else {
+      elPreco.classList.remove("is-promocao");
+      elPreco.textContent = formatar(produto.preco);
+    }
+  }
 
   if (elImagem) {
     elImagem.src = caminhoImagem;
