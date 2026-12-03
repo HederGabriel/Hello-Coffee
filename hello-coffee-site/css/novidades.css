@@ -1,0 +1,389 @@
+:root {
+    --bg: #f3e9e3;
+    --sand: #d9bfa8;
+    --card: #e8d8cb;
+    --dark: #3f2622;
+    --brown: #8a6250;
+    --green: #6b7a55;
+    --text: #5a463f
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+h1,
+h2,
+h3,
+.serif {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark)
+}
+
+.wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px
+}
+
+header .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    padding-bottom: 20px
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--dark);
+    line-height: 1
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+    font-size: 14px
+}
+
+nav a {
+    padding: 8px 18px;
+    border-radius: 99px
+}
+
+nav a.active {
+    background: var(--dark);
+    color: #fff
+}
+
+.icons {
+    display: flex;
+    gap: 10px
+}
+
+.icons span {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--sand);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 14px
+}
+
+.hero {
+    background: var(--sand);
+    border-radius: 28px;
+    padding: 48px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 40px
+}
+
+.crumb {
+    font-size: 12px;
+    margin-bottom: 16px
+}
+
+.hero h1 {
+    font-size: 64px;
+    line-height: 1.05;
+    font-weight: 700
+}
+
+.hero h1 em {
+    color: var(--brown);
+    font-weight: 400
+}
+
+.hero p {
+    font-size: 18px;
+    color: var(--brown);
+    margin: 16px 0 24px
+}
+
+.chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+.chip {
+    background: var(--card);
+    border: 0;
+    font: inherit;
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 99px;
+    cursor: pointer;
+    color: var(--dark)
+}
+
+.chip.on {
+    background: var(--dark);
+    color: #fff
+}
+
+.hero-img {
+    width: 230px;
+    height: 230px;
+    border-radius: 24px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #6b4a3a, #2e1a14);
+    position: relative
+}
+
+.hero-img b {
+    position: absolute;
+    left: -24px;
+    bottom: 16px;
+    background: var(--bg);
+    color: var(--dark);
+    font-size: 12px;
+    padding: 8px 14px;
+    border-radius: 14px
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 80px
+}
+
+.card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 8px 8px 24px;
+    display: block;
+    transition: transform .2s
+}
+
+.card:hover {
+    transform: translateY(-4px)
+}
+
+.card.hide {
+    display: none
+}
+
+.thumb {
+    height: 150px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #c9a77f, #8a6250)
+}
+
+.thumb.t2 {
+    background: linear-gradient(135deg, #a98a6c, #4d3329)
+}
+
+.thumb.t3 {
+    background: linear-gradient(135deg, #b9b08f, #6b7a55)
+}
+
+.card .in {
+    padding: 0 16px
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin: 16px 0
+}
+
+.tag {
+    color: #fff;
+    font-size: 11px;
+    padding: 3px 12px;
+    border-radius: 99px;
+    background: var(--green)
+}
+
+.tag.workshop {
+    background: var(--brown)
+}
+
+.tag.loja {
+    background: var(--dark)
+}
+
+.card h3 {
+    font-size: 24px;
+    line-height: 1.25;
+    margin-bottom: 8px
+}
+
+.card p {
+    font-size: 13px;
+    margin-bottom: 16px
+}
+
+.card .more {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark)
+}
+
+.article {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    padding: 32px 24px 96px
+}
+
+.photo {
+    height: 300px;
+    border-radius: 24px;
+    border: 10px solid var(--sand);
+    background: linear-gradient(135deg, #c9a77f, #8a6250)
+}
+
+.cap {
+    font-size: 11px;
+    margin-top: 10px
+}
+
+.article h1 {
+    font-size: 60px;
+    line-height: 1.05;
+    margin: 16px 0 20px
+}
+
+.article h1 em {
+    color: var(--brown);
+    font-weight: 400
+}
+
+.article .meta {
+    justify-content: flex-start;
+    gap: 14px
+}
+
+.rule {
+    width: 44px;
+    height: 2px;
+    background: var(--sand);
+    margin-bottom: 24px
+}
+
+.article p {
+    font-size: 17px;
+    margin-bottom: 20px;
+    color: var(--dark)
+}
+
+.article p+p {
+    color: var(--brown)
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--sand);
+    padding-top: 24px;
+    margin-top: 32px;
+    font-size: 13px
+}
+
+.actions a {
+    border-bottom: 1px solid var(--dark);
+    font-weight: 700;
+    color: var(--dark)
+}
+
+footer {
+    background: var(--dark);
+    color: #d9c6b8;
+    padding: 56px 0 24px;
+    font-size: 14px
+}
+
+footer .cols {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.4fr;
+    gap: 32px
+}
+
+footer .flogo {
+    display: inline-block;
+    background: var(--bg);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px
+}
+
+footer .slogan {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #fff;
+    line-height: 1.3;
+    max-width: 260px
+}
+
+footer h4 {
+    font-size: 11px;
+    letter-spacing: .15em;
+    color: var(--sand);
+    margin-bottom: 16px
+}
+
+footer li {
+    list-style: none;
+    margin-bottom: 10px
+}
+
+.copy {
+    border-top: 1px solid #5a3b35;
+    margin-top: 40px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px
+}
+
+@media(max-width:860px) {
+    nav {
+        display: none
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px
+    }
+
+    .hero h1 {
+        font-size: 44px
+    }
+
+    .grid,
+    .article,
+    footer .cols {
+        grid-template-columns: 1fr
+    }
+
+    .article h1 {
+        font-size: 42px
+    }
+}
