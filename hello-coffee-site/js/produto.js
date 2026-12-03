@@ -1,18 +1,24 @@
 /* ================== PÁGINA DINÂMICA DE PRODUTO ================== */
 document.addEventListener("DOMContentLoaded", () => {
-  if (typeof produtos === "undefined" || !Array.isArray(produtos) || !produtos.length) {
-    return;
-  }
+  const listaProdutosBase =
+    typeof produtos !== "undefined" && Array.isArray(produtos) ? produtos : [];
+  const listaEspeciais =
+    typeof itensEspeciais !== "undefined" && Array.isArray(itensEspeciais)
+      ? itensEspeciais
+      : [];
+
+  const catalogoCompleto = [...listaProdutosBase, ...listaEspeciais];
+  if (!catalogoCompleto.length) return;
 
   const params = new URLSearchParams(window.location.search);
   const itemParam = params.get("item");
 
   const produto =
-    produtos.find(
+    catalogoCompleto.find(
       (p) =>
         p.slug === itemParam ||
         (typeof criarSlug === "function" && criarSlug(p.nome) === itemParam)
-    ) || produtos[0];
+    ) || catalogoCompleto[0];
 
   const categoriaTexto =
     (typeof categoriasLabel !== "undefined" && categoriasLabel[produto.categoria]) ||
@@ -30,6 +36,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const preparoTexto =
     produto.preparo ||
     `Preparado na hora seguindo o padrão artesanal da Hello Coffee!.`;
+
+  const caminhoImagem = produto.imagemUrl || `assets/cardapio/${produto.imagem}`;
 
   // Atualiza título da aba
   document.title = `${produto.nome} - Hello Coffee!`;
@@ -56,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (elImagem) {
-    elImagem.src = `assets/cardapio/${produto.imagem}`;
+    elImagem.src = caminhoImagem;
     elImagem.alt = `${produto.nome} da Hello Coffee!`;
   }
 
@@ -76,13 +84,13 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  // Atualiza seção "Outros produtos" (prioriza itens da mesma categoria e completa até 3)
+  // Atualiza seção "Outros produtos" usando o cardápio base (exclui o produto atual se estiver nele)
   const outrosContainer = document.querySelector(".produto-outros .row");
-  if (outrosContainer) {
-    const mesmaCategoria = produtos.filter(
+  if (outrosContainer && listaProdutosBase.length) {
+    const mesmaCategoria = listaProdutosBase.filter(
       (p) => p.slug !== produto.slug && p.categoria === produto.categoria
     );
-    const outrasCategorias = produtos.filter(
+    const outrasCategorias = listaProdutosBase.filter(
       (p) => p.slug !== produto.slug && p.categoria !== produto.categoria
     );
 
@@ -97,13 +105,14 @@ document.addEventListener("DOMContentLoaded", () => {
           typeof formatarPreco === "function"
             ? formatarPreco(sug.preco)
             : `R$ ${sug.preco.toFixed(2).replace(".", ",")}`;
+        const sugImagem = sug.imagemUrl || `assets/cardapio/${sug.imagem}`;
 
         return `
           <div class="col-12 col-sm-6 col-lg-4">
             <a href="produto.html?item=${encodeURIComponent(sug.slug)}" class="outro-card">
               <div class="outro-foto">
                 <img
-                  src="assets/cardapio/${sug.imagem}"
+                  src="${sugImagem}"
                   alt="${sug.nome}"
                 >
               </div>

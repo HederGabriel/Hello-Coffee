@@ -57,7 +57,8 @@ const categoriasLabel = {
   gelados: "Bebidas geladas",
   quentes: "Bebidas quentes",
   doces: "Doces",
-  salgados: "Salgados"
+  salgados: "Salgados",
+  combos: "Combos"
 };
 
 /* ================== LISTA DE PRODUTOS DO CARDÁPIO ================== */
@@ -269,6 +270,30 @@ const produtos = [
 ].map((produto) => ({
   ...produto,
   slug: produto.slug || criarSlug(produto.nome)
+}));
+
+/* ================== ITENS ESPECIAIS / COMBOS (FORA DO CARDÁPIO) ================== */
+const itensEspeciais = [
+  {
+    nome: "Combo Manhã Especial",
+    slug: "combo-manha-especial",
+    categoria: "combos",
+    descricao: "Cappuccino cremoso com croissant de manteiga artesanal, assado na casa todas as manhãs.",
+    preco: 24.90,
+    imagem: "combo-1.png",
+    imagemUrl: "assets/home/combo-1.png",
+    sobre:
+      "Disponível até às 11h todos os dias, o Combo Manhã Especial reúne um cappuccino cremoso e um croissant de manteiga folhado e assado na casa com 20% de desconto em relação aos itens avulsos.",
+    ingredientes: [
+      "Cappuccino (espresso e leite vaporizado)",
+      "Croissant artesanal de manteiga"
+    ],
+    preparo:
+      "O cappuccino é preparado na hora com espresso e leite vaporizado cremoso, acompanhado de croissant recém-assado."
+  }
+].map((item) => ({
+  ...item,
+  slug: item.slug || criarSlug(item.nome)
 }));
 
 /* ================== SLIDER DO HERO (HOME) ================== */
