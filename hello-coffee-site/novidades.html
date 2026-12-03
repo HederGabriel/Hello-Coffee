@@ -72,91 +72,21 @@
                 <span class="eyebrow-pill"><i></i> DO NOSSO DIÁRIO</span>
                 <h1>Novidades da <em>Hello Coffee!</em></h1>
                 <p>Lançamentos de microlotes, workshops com nossos baristas e momentos especiais na nossa casa.</p>
-                <div class="chips" role="group" aria-label="Filtrar novidades por categoria">
-                    <button class="chip on" type="button" data-f="todas">Todas</button>
-                    <button class="chip" type="button" data-f="lancamento">Lançamentos</button>
-                    <button class="chip" type="button" data-f="workshop">Workshops</button>
-                    <button class="chip" type="button" data-f="loja">Lojas</button>
+                <div class="chips" id="novidadesChips" role="group" aria-label="Filtrar novidades por categoria">
+                    <button class="chip on" type="button" data-f="todas" aria-pressed="true">Todas</button>
+                    <button class="chip" type="button" data-f="lancamento" aria-pressed="false">Lançamentos</button>
+                    <button class="chip" type="button" data-f="workshop" aria-pressed="false">Workshops</button>
+                    <button class="chip" type="button" data-f="loja" aria-pressed="false">Lojas</button>
                 </div>
             </div>
-            <div class="inner-hero-photo hero-img">
+            <div class="hero-img">
                 <img src="assets/home/novidades-1.png" alt="Grãos de café especial torrados na Hello Coffee!">
-                <b>3 novidades<br>neste mês</b>
+                <b id="novidadesCount">3 novidades<br>neste mês</b>
             </div>
         </section>
 
         <section class="news-section container-xl" aria-label="Lista de novidades">
-            <div class="row g-4 news-grid">
-                <div class="col-md-4 news-col" data-c="lancamento">
-                    <article class="news-card">
-                        <img src="assets/home/novidades-1.png" alt="Café especial e grãos selecionados">
-                        <div class="news-content">
-                            <div class="news-meta">
-                                <span class="tag-launch">Lançamento</span>
-                                <time datetime="2026-11-22">22 nov 2026</time>
-                            </div>
-                            <h3>Chegou o microlote Mantiqueira de Minas</h3>
-                            <p>Fermentação natural com notas de mel, laranja e cacau. Disponível em grãos e moído para
-                                filtrados.</p>
-                            <div class="news-footer">
-                                <small>
-                                    <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
-                                    3 min de leitura
-                                </small>
-                                <a href="novidade-item.html">Ler mais <span class="material-symbols-outlined"
-                                        aria-hidden="true">arrow_forward</span></a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="col-md-4 news-col" data-c="workshop">
-                    <article class="news-card">
-                        <img src="assets/home/novidades-2.png" alt="Barista preparando café especial">
-                        <div class="news-content">
-                            <div class="news-meta">
-                                <span class="tag-workshop">Workshop</span>
-                                <time datetime="2026-11-15">15 nov 2026</time>
-                            </div>
-                            <h3>Aprenda a coar em casa com nossos baristas</h3>
-                            <p>Turmas aos sábados com V60, Chemex e prensa francesa. Vagas limitadas e degustação
-                                inclusa.</p>
-                            <div class="news-footer">
-                                <small>
-                                    <span class="material-symbols-outlined" aria-hidden="true">event</span>
-                                    Sábados, 10h
-                                </small>
-                                <a href="novidade-item.html">Ler mais <span class="material-symbols-outlined"
-                                        aria-hidden="true">arrow_forward</span></a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="col-md-4 news-col" data-c="loja">
-                    <article class="news-card">
-                        <img src="assets/home/novidades-3.png" alt="Interior acolhedor de cafeteria">
-                        <div class="news-content">
-                            <div class="news-meta">
-                                <span class="tag-new-store">Nova Loja</span>
-                                <time datetime="2026-11-08">08 nov 2026</time>
-                            </div>
-                            <h3>Abrimos as portas em Pinheiros</h3>
-                            <p>Uma casa com jardim, bar de filtrados e torrefação à vista. Venha conhecer o nosso
-                                espaço.</p>
-                            <div class="news-footer">
-                                <small>
-                                    <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
-                                    R. dos Pinheiros, 812
-                                </small>
-                                <a href="novidade-item.html">Ler mais <span class="material-symbols-outlined"
-                                        aria-hidden="true">arrow_forward</span></a>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-
+            <div class="row g-4 news-grid" id="novidadesGrid"></div>
             <p id="novidadesVazia" class="news-empty d-none">Nenhuma novidade encontrada nesta categoria.</p>
         </section>
     </main>
@@ -243,25 +173,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/script.js" defer></script>
-    <script>
-        document.querySelectorAll('.chip').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); });
-                btn.classList.add('on');
-                const filter = btn.dataset.f;
-                let visibleCount = 0;
-
-                document.querySelectorAll('.news-col').forEach(function (col) {
-                    const match = filter === 'todas' || col.dataset.c === filter;
-                    col.classList.toggle('d-none', !match);
-                    if (match) visibleCount++;
-                });
-
-                const emptyMsg = document.getElementById('novidadesVazia');
-                if (emptyMsg) emptyMsg.classList.toggle('d-none', visibleCount > 0);
-            });
-        });
-    </script>
+    <script src="js/novidades.js" defer></script>
 </body>
 
 </html>
