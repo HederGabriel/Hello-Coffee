@@ -1,4 +1,6 @@
+// Aguarda o carregamento completo do DOM para inicializar as seções de novidades.
 document.addEventListener("DOMContentLoaded", () => {
+  // Base local com os dados das notícias, lançamentos, workshops e novas unidades.
   const NOVIDADES_DATA = [
     {
       slug: "microlote-mantiqueira-de-minas",
@@ -65,8 +67,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   ];
 
+  // Prioriza uma base global externa (window.NOVIDADES_DATA) se estiver definida; caso contrário, usa o array local.
   const items = Array.isArray(window.NOVIDADES_DATA) ? window.NOVIDADES_DATA : NOVIDADES_DATA;
 
+  // Escapa caracteres especiais HTML para evitar quebra de estrutura ou injeção de código.
   function escapeHtml(value) {
     return String(value ?? "")
       .replace(/&/g, "&amp;")
@@ -75,6 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/"/g, "&quot;");
   }
 
+  // Monta o HTML de um card de novidade com link direcionado para o slug correspondente.
   function renderNewsCard(post, colClass = "col-md-4") {
     const href = `novidade-item.html?item=${encodeURIComponent(post.slug)}`;
     const ctaText = post.ctaLabel || "Ler mais";
@@ -103,6 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------------- PÁGINA INDEX.HTML ---------------- */
+  // Exibe até 3 novidades em destaque na grade da página inicial.
   const indexGridEl = document.getElementById("indexNovidadesGrid");
   if (indexGridEl) {
     indexGridEl.innerHTML = items
@@ -112,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------------- PÁGINA NOVIDADES.HTML ---------------- */
+  // Seleciona a grade, os chips de filtro, o contador e a mensagem de estado vazio.
   const gridEl = document.getElementById("novidadesGrid");
   const chipsContainer = document.getElementById("novidadesChips");
   const countBadgeEl = document.getElementById("novidadesCount");
@@ -120,6 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (gridEl) {
     let activeFilter = "todas";
 
+    // Atualiza o badge com o total de novidades exibidas conforme o filtro ativo.
     function updateBadge(visibleCount, filter) {
       if (!countBadgeEl) return;
       const word = visibleCount === 1 ? "novidade" : "novidades";
@@ -127,6 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
       countBadgeEl.innerHTML = `${visibleCount} ${word}<br>${suffix}`;
     }
 
+    // Filtra as novidades por categoria, renderiza os cards e alterna o aviso de vazio.
     function renderGrid(filter) {
       const filtered = filter === "todas"
         ? items
@@ -144,6 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
       updateBadge(filtered.length, filter);
     }
 
+    // Gerencia os cliques nos chips de categoria, atualizando estado visual, ARIA e a grade.
     if (chipsContainer) {
       chipsContainer.addEventListener("click", (event) => {
         const chip = event.target.closest(".chip");
@@ -160,18 +170,22 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
+    // Renderiza a listagem inicial com todas as novidades.
     renderGrid(activeFilter);
   }
 
   /* ---------------- PÁGINA NOVIDADE-ITEM.HTML ---------------- */
+  // Carrega o artigo completo correspondente ao parâmetro ?item= da URL (ou usa o primeiro como fallback).
   const articleEl = document.getElementById("novidadeDetalhe");
   if (articleEl && items.length) {
     const params = new URLSearchParams(window.location.search);
     const requestedSlug = params.get("item");
     const currentPost = items.find((post) => post.slug === requestedSlug) || items[0];
 
+    // Atualiza o título da aba com o título da novidade aberta.
     document.title = `${currentPost.title} - Hello Coffee!`;
 
+    // Mapeia os elementos da página de detalhe do artigo.
     const imgEl = document.getElementById("novidadeImagem");
     const capEl = document.getElementById("novidadeLegenda");
     const crumbCatEl = document.getElementById("novidadeBreadcrumbCat");
@@ -182,6 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const paragraphsEl = document.getElementById("novidadeCorpo");
     const relatedGridEl = document.getElementById("outrasNovidadesGrid");
 
+    // Preenche imagem, legenda, breadcrumb, badge, data, metadados, título e parágrafos do post.
     if (imgEl) {
       imgEl.src = currentPost.image;
       imgEl.alt = currentPost.alt;
@@ -211,6 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .join("");
     }
 
+    // Exibe as demais novidades na seção de leitura relacionada, excluindo o artigo atual.
     if (relatedGridEl) {
       const others = items.filter((post) => post.slug !== currentPost.slug);
       relatedGridEl.innerHTML = others
@@ -218,6 +234,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .join("");
     }
 
+    // Configura o botão de compartilhamento nativo (Web Share API) com fallback para copiar o link.
     const shareBtn = document.getElementById("shareArticleBtn");
     if (shareBtn) {
       shareBtn.addEventListener("click", async () => {

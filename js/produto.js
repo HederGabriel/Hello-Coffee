@@ -1,5 +1,7 @@
 /* ================== PÁGINA DINÂMICA DE PRODUTO ================== */
+// Aguarda o carregamento do DOM para preencher os dados do produto selecionado na URL.
 document.addEventListener("DOMContentLoaded", () => {
+  // Reúne produtos padrão e itens especiais em um único catálogo disponível na página.
   const listaProdutosBase =
     typeof produtos !== "undefined" && Array.isArray(produtos) ? produtos : [];
   const listaEspeciais =
@@ -10,17 +12,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const catalogoCompleto = [...listaProdutosBase, ...listaEspeciais];
   if (!catalogoCompleto.length) return;
 
+  // Lê os parâmetros ?item= e ?origem= da URL para identificar o produto e a rota de retorno.
   const params = new URLSearchParams(window.location.search);
   const itemParam = params.get("item");
   const origem = params.get("origem");
 
-  // Define para onde a pessoa deve voltar
+  // Define rota e texto de retorno conforme o usuário veio de promoções ou do cardápio.
   const paginaVoltar =
     origem === "promocoes" ? "promocoes.html" : "cardapio.html";
 
   const nomeVoltar =
     origem === "promocoes" ? "Voltar às promoções" : "Voltar ao cardápio";
 
+  // Localiza o produto por slug ou slug gerado do nome; usa o primeiro item como fallback.
   const produto =
     catalogoCompleto.find(
       (p) =>
@@ -28,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
         (typeof criarSlug === "function" && criarSlug(p.nome) === itemParam)
     ) || catalogoCompleto[0];
 
+  // Prepara rótulos, textos de apoio e caminho da imagem com valores padrão caso faltem.
   const categoriaTexto =
     (typeof categoriasLabel !== "undefined" && categoriasLabel[produto.categoria]) ||
     produto.categoria;
@@ -47,14 +52,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const caminhoImagem = produto.imagemUrl || `assets/cardapio/${produto.imagem}`;
 
-  // Atualiza título da aba
+  // Atualiza o título da aba do navegador com o nome do produto.
   document.title = `${produto.nome} - Hello Coffee!`;
 
-  // Atualiza breadcrumb
+  // Atualiza o item final do breadcrumb com o nome do produto atual.
   const elBreadcrumbAtual = document.querySelector(".produto-breadcrumb span:last-child");
   if (elBreadcrumbAtual) elBreadcrumbAtual.textContent = produto.nome;
 
-  // Atualiza o link do breadcrumb conforme a origem
+  // Ajusta o link do breadcrumb de acordo com a página de origem.
   const linkBreadcrumb = document.querySelector(".produto-breadcrumb a");
 
   if (linkBreadcrumb) {
@@ -63,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
       origem === "promocoes" ? "Promoções" : "Cardápio";
   }
 
-  // Atualiza o botão de voltar conforme a origem
+  // Atualiza o botão de voltar com link e rótulo correspondentes à origem.
   const botaoVoltar = document.querySelector(".btn-produto");
 
   if (botaoVoltar) {
@@ -74,13 +79,14 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
-  // Atualiza destaque principal
+  // Seleciona os elementos principais de apresentação do produto.
   const elCategoria = document.getElementById("produtoCategoria");
   const elNome = document.getElementById("produtoNome");
   const elDescricao = document.getElementById("produtoDescricao");
   const elPreco = document.getElementById("produtoPreco");
   const elImagem = document.getElementById("produtoImagem");
 
+  // Preenche categoria, título, descrição, preço (normal ou promocional) e imagem principal.
   if (elCategoria) elCategoria.textContent = categoriaTexto;
   if (elNome) elNome.textContent = produto.nome;
   if (elDescricao) elDescricao.textContent = produto.descricao;
@@ -121,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
     elImagem.alt = `${produto.nome} da Hello Coffee!`;
   }
 
-  // Atualiza "Sobre o produto", "Ingredientes" e "Modo de preparo"
+  // Seleciona e preenche as seções de detalhes: sobre, preparo e lista de ingredientes.
   const elSobre =
     document.getElementById("produtoSobre") ||
     document.querySelector(".produto-sobre-texto > p");
@@ -137,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
-  // Atualiza seção "Outros produtos" usando o cardápio base
+  // Monta até 3 sugestões em "Outros produtos", priorizando itens da mesma categoria.
   const outrosContainer = document.querySelector(".produto-outros .row");
 
   if (outrosContainer && listaProdutosBase.length) {
@@ -151,6 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const sugestoes = [...mesmaCategoria, ...outrasCategorias].slice(0, 3);
 
+    // Renderiza os cards de sugestão preservando a origem na URL de destino.
     outrosContainer.innerHTML = sugestoes
       .map((sug) => {
         const sugComPromo =

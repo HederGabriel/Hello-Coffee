@@ -1,4 +1,5 @@
 /* ================== DADOS DO HERO (HOME) ================== */
+// Slides exibidos no carrossel principal da página inicial.
 const slides = [
   {
     title: "O seu café <span>especial</span> começa aqui",
@@ -33,6 +34,7 @@ const slides = [
 ];
 
 /* ================== UTILITÁRIOS ================== */
+// Formata valores numéricos para moeda brasileira (BRL).
 function formatarPreco(preco) {
   return preco.toLocaleString("pt-BR", {
     style: "currency",
@@ -40,6 +42,7 @@ function formatarPreco(preco) {
   });
 }
 
+// Converte texto para minúsculas e remove acentos para buscas e comparações.
 function normalizeText(text) {
   return text
     .toLowerCase()
@@ -47,12 +50,14 @@ function normalizeText(text) {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
+// Gera um slug amigável para URLs a partir de um texto.
 function criarSlug(texto) {
   return normalizeText(texto)
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
 
+// Mapeia os identificadores internos de categoria para os rótulos exibidos na interface.
 const categoriasLabel = {
   gelados: "Bebidas geladas",
   quentes: "Bebidas quentes",
@@ -62,6 +67,7 @@ const categoriasLabel = {
 };
 
 /* ================== LISTA DE PRODUTOS DO CARDÁPIO ================== */
+// Catálogo principal de bebidas, doces e salgados; cada item recebe um slug automático.
 const produtos = [
   {
     nome: "Ice Caramelo",
@@ -273,6 +279,7 @@ const produtos = [
 }));
 
 /* ================== ITENS ESPECIAIS / COMBOS (FORA DO CARDÁPIO) ================== */
+// Combos e itens sazonais que não entram na grade padrão do cardápio, mas podem aparecer em promoções e detalhes.
 const itensEspeciais = [
   {
     nome: "Combo Manhã Especial",
@@ -297,6 +304,7 @@ const itensEspeciais = [
 }));
 
 /* ================== PROMOÇÕES ATIVAS (VINCULADAS AOS PRODUTOS E COMBOS) ================== */
+// Regras promocionais associadas ao slug de produtos ou itens especiais.
 const promocoes = [
   {
     slug: "combo-manha-especial",
@@ -328,10 +336,12 @@ const promocoes = [
   }
 ];
 
+// Busca a promoção ativa para um slug específico ou retorna null.
 function obterPromocaoPorSlug(slug) {
   return promocoes.find((promo) => promo.slug === slug) || null;
 }
 
+// Retorna o produto enriquecido com dados da promoção e o preço final calculado.
 function obterProdutoComPromocao(produto) {
   const promo = obterPromocaoPorSlug(produto.slug);
   return {
@@ -343,6 +353,7 @@ function obterProdutoComPromocao(produto) {
 }
 
 /* ================== SLIDER DO HERO (HOME) ================== */
+// Mapeia os elementos do DOM e controles do carrossel inicial.
 const hero = {
   title: document.querySelector("#heroTitle"),
   description: document.querySelector("#heroDescription"),
@@ -358,6 +369,7 @@ const hero = {
 let activeSlide = 0;
 let timer;
 
+// Atualiza textos, imagem, CTAs, contador e indicadores visuais do slide ativo.
 function renderSlide(index) {
   if (!hero.title) return;
   activeSlide = (index + slides.length) % slides.length;
@@ -378,11 +390,13 @@ function renderSlide(index) {
   });
 }
 
+// Reinicia o temporizador de troca automática dos slides.
 function restartAutoPlay() {
   window.clearInterval(timer);
   timer = window.setInterval(() => renderSlide(activeSlide + 1), 6500);
 }
 
+// Liga os botões de navegação e inicia o carrossel quando os elementos existem na página.
 if (hero.previous && hero.next && hero.title) {
   hero.previous.addEventListener("click", () => {
     renderSlide(activeSlide - 1);
@@ -404,6 +418,7 @@ if (hero.previous && hero.next && hero.title) {
 }
 
 /* ================== INTERAÇÕES DA HOME ================== */
+// Alterna o estado de pausa do selo decorativo na home.
 const coffeeSeal = document.querySelector(".coffee-seal");
 if (coffeeSeal) {
   coffeeSeal.addEventListener("click", () => {
@@ -412,6 +427,7 @@ if (coffeeSeal) {
   });
 }
 
+// Alterna o estado de curtida e dispara a animação de pulso no botão de coração.
 const heartBtn = document.querySelector(".coffee-tag .tag-heart");
 if (heartBtn) {
   heartBtn.addEventListener("click", () => {
@@ -429,6 +445,7 @@ if (heartBtn) {
 }
 
 /* ================== NAVBAR (MOBILE E LINK ATIVO) ================== */
+// Sincroniza ícone e acessibilidade do botão hamburguer com o collapse do Bootstrap.
 const navToggle = document.querySelector(".navbar-toggler");
 const navIcon = navToggle?.querySelector(".material-symbols-outlined");
 const mainNav = document.querySelector("#mainNav");
@@ -445,6 +462,7 @@ if (navToggle && navIcon && mainNav) {
   });
 }
 
+// Marca o link da navegação correspondente à página atual como ativo.
 document.addEventListener("DOMContentLoaded", () => {
   const paginaAtual = window.location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
@@ -454,6 +472,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ================== CATÁLOGO DO CARDÁPIO E PROMOÇÕES ================== */
+// Seleciona elementos de listagem, busca, estado vazio e filtros de categoria.
 const listaProdutos = document.getElementById("lista-produtos");
 const listaPromocoes = document.getElementById("lista-promocoes");
 const pesquisa = document.getElementById("pesquisa");
@@ -462,6 +481,7 @@ const botoesCategoria = document.querySelectorAll(".categoria");
 
 let categoriaAtual = "todos";
 
+// Renderiza os cards promocionais combinando a lista de promoções com o catálogo base e especiais.
 function mostrarPromocoes() {
   if (!listaPromocoes) return;
 
@@ -522,6 +542,7 @@ function mostrarPromocoes() {
     .join("");
 }
 
+// Filtra e renderiza os produtos do cardápio conforme a categoria ativa e o texto pesquisado.
 function mostrarProdutos() {
   if (!listaProdutos || !pesquisa || !mensagemVazia) return;
 
@@ -592,9 +613,11 @@ function mostrarProdutos() {
   mensagemVazia.style.display = produtosFiltrados.length === 0 ? "block" : "none";
 }
 
+// Dispara a renderização inicial de promoções e configura os eventos do cardápio.
 mostrarPromocoes();
 
 if (listaProdutos && pesquisa && mensagemVazia) {
+  // Atualiza a categoria ativa e refiltra os itens ao clicar nos botões de categoria.
   botoesCategoria.forEach((botao) => {
     botao.addEventListener("click", () => {
       const ativaAtual = document.querySelector(".categoria.ativa");
@@ -606,11 +629,13 @@ if (listaProdutos && pesquisa && mensagemVazia) {
     });
   });
 
+  // Refiltra os produtos conforme o usuário digita na barra de busca.
   pesquisa.addEventListener("input", mostrarProdutos);
   mostrarProdutos();
 }
 
 /* ================== MODAL DE BUSCA GLOBAL ================== */
+// Termos sugeridos quando a busca global está vazia e referências do modal.
 const popularTerms = ["Cappuccino", "Croissant", "Matcha", "Pão de Queijo"];
 
 const searchTriggers = document.querySelectorAll('.round-action[aria-label="Pesquisar"]');
@@ -619,6 +644,7 @@ const searchInput = document.querySelector("#menuSearchInput");
 const searchResults = document.querySelector("#searchResults");
 const closeSearchBtn = document.querySelector("#closeSearchBtn");
 
+// Renderiza chips de termos populares ou os itens do cardápio que correspondem à busca.
 function renderSearchResults(query = "") {
   if (!searchResults || !searchInput) return;
   const cleaned = normalizeText(query.trim());
@@ -677,6 +703,7 @@ function renderSearchResults(query = "") {
   `;
 }
 
+// Abre o modal de busca, atualiza os resultados e foca no campo de entrada.
 function openSearch() {
   if (!searchModal || !searchInput) return;
   searchModal.classList.add("is-open");
@@ -685,6 +712,7 @@ function openSearch() {
   window.setTimeout(() => searchInput.focus(), 50);
 }
 
+// Fecha o modal de busca e limpa o texto digitado.
 function closeSearch() {
   if (!searchModal || !searchInput) return;
   searchModal.classList.remove("is-open");
@@ -692,6 +720,7 @@ function closeSearch() {
   searchInput.value = "";
 }
 
+// Registra gatilhos de abertura, fechamento, digitação e tecla Escape para o modal.
 searchTriggers.forEach((btn) => {
   btn.addEventListener("click", openSearch);
 });
@@ -717,6 +746,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ================== APLICA BUSCA DA URL (EX.: ?busca=Cappuccino) ================== */
+// Lê o parâmetro ?busca= da URL, preenche o filtro do cardápio e renderiza os resultados.
 const buscaUrl = new URLSearchParams(window.location.search).get("busca");
 if (buscaUrl && pesquisa && listaProdutos) {
   pesquisa.value = buscaUrl;
@@ -724,6 +754,7 @@ if (buscaUrl && pesquisa && listaProdutos) {
 }
 
 /* ================== AUTOCOMPLETE CUSTOMIZADO (#pesquisa) ================== */
+// Cria e gerencia o dropdown de sugestões com suporte a clique e navegação por teclado.
 if (pesquisa && listaProdutos) {
   const pesquisaContainer = pesquisa.closest(".pesquisa-container");
   const autocompleteBox = document.createElement("div");
@@ -738,28 +769,33 @@ if (pesquisa && listaProdutos) {
 
   let activeSuggestionIndex = -1;
 
+  // Fecha o menu de sugestões e limpa o índice selecionado.
   function closeAutocomplete() {
     autocompleteBox.classList.remove("is-open");
     activeSuggestionIndex = -1;
   }
 
+  // Renderiza as sugestões atuais e abre o dropdown.
   function openAutocomplete() {
     renderAutocomplete();
     autocompleteBox.classList.add("is-open");
   }
 
+  // Seleciona um produto sugerido, atualiza a grade do cardápio e fecha o dropdown.
   function selectSuggestion(nomeProduto) {
     pesquisa.value = nomeProduto;
     mostrarProdutos();
     closeAutocomplete();
   }
 
+  // Destaca visualmente a opção selecionada via setas do teclado.
   function updateSuggestionHighlight(items) {
     items.forEach((el, idx) => {
       el.classList.toggle("is-selected", idx === activeSuggestionIndex);
     });
   }
 
+  // Monta o conteúdo do autocomplete: termos populares, aviso de vazio ou até 6 resultados.
   function renderAutocomplete() {
     const cleaned = normalizeText(pesquisa.value.trim());
     activeSuggestionIndex = -1;
@@ -831,12 +867,14 @@ if (pesquisa && listaProdutos) {
     });
   }
 
+  // Abre ou atualiza as sugestões ao focar ou digitar no campo de pesquisa.
   pesquisa.addEventListener("focus", openAutocomplete);
   pesquisa.addEventListener("input", () => {
     mostrarProdutos();
     openAutocomplete();
   });
 
+  // Controla navegação por ArrowUp/ArrowDown, seleção com Enter e fechamento com Escape.
   pesquisa.addEventListener("keydown", (e) => {
     if (!autocompleteBox.classList.contains("is-open")) return;
 
@@ -859,6 +897,7 @@ if (pesquisa && listaProdutos) {
     }
   });
 
+  // Fecha o autocomplete ao clicar fora do contêiner de pesquisa.
   document.addEventListener("click", (e) => {
     if (pesquisaContainer && !pesquisaContainer.contains(e.target)) {
       closeAutocomplete();
